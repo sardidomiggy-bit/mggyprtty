@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!--
+ ===========================================================
+  MGY BLOOM SHOP  -  index.html  (the page STRUCTURE / text)
+ ===========================================================
+  This file holds the words and layout blocks of the page.
+  It uses 2 other files that must stay in the SAME folder:
+    style.css  -> colors, fonts, spacing, animations
+    script.js  -> products, cart, vouchers, music
+  Tips:
+   - Change shop text (headings, About, footer) right here.
+   - Products are NOT here. Add or edit them in script.js.
+   - Keep the id="..." names the same, script.js needs them.
+ ===========================================================
+-->
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0810">
+<meta name="color-scheme" content="dark">
+<!-- THEME: runs before the page is drawn so there is no flash. It loads the saved choice.
+     To make LIGHT the default for new visitors, change "dark" to "light" on the next line. -->
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("mgy_theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<title>M:SEOUL | K-pop Merch Shop</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="features.css">
+<!-- UPGRADE: login / create account styles -->
+<link rel="stylesheet" href="auth.css">
+</head>
+<body>
+<!-- TOP BAR: the pink strip with the voucher announcement. Edit the text or code here. -->
+<div class="announce">🎟️ Use code <b>MGY10</b> for 10% off · Free shipping on orders over ₱1,500</div>
+<!-- HEADER: shop logo (MGY Bloom) + menu links + cart button. Rename the shop here. -->
+<header>
+  <div class="logo">Ever <span>After</span> ✿</div>
+  <nav><a href="#spotlight">New</a><a href="#vouchers">Vouchers</a><a href="#shop">Shop</a><a href="#about">About</a><button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to light mode" title="Switch light / dark mode">☀️</button><button class="acct-btn" id="acctBtn" type="button" aria-haspopup="dialog">👤 Login</button><button class="cart-btn" onclick="openCart()">🛒 Cart <span id="cartCount">0</span></button></nav>
+</header>
+<!-- HERO: big welcome banner. Change the headline, tagline and button text. The falling flowers are the <span>s in .petals. -->
+<section class="hero">
+ <div class="petals" aria-hidden="true"><span style="--x:6%;--d:9s;--w:0s;--s:16px">✿</span><span style="--x:18%;--d:12s;--w:2s;--s:22px">❀</span><span style="--x:30%;--d:10s;--w:5s;--s:14px">✿</span><span style="--x:44%;--d:13s;--w:1s;--s:20px">❀</span><span style="--x:58%;--d:9s;--w:4s;--s:16px">✿</span><span style="--x:70%;--d:11s;--w:7s;--s:24px">❀</span><span style="--x:82%;--d:10s;--w:3s;--s:15px">✿</span><span style="--x:92%;--d:12s;--w:6s;--s:19px">❀</span></div>
+ <div class="hero-text"><span class="tag">♡ Your favorite idols, in one place ♡</span><div class="script-line">welcome to EverAfter</div><h1>Bloom with your<br><em>favorite K-pop girls</em></h1><p>Real album releases from BLACKPINK to KATSEYE and UNIS, official lightsticks, and cute collectibles for your fangirl collection. Find your next favorite!</p><a href="#shop" class="hero-cta">Explore merch ↓</a></div>
+ <div class="hero-art">🎀💿✨</div>
+</section>
+<!-- SCROLLING STRIP: group names that slide across. Add a group by copying one <span> (inside BOTH halves so the loop is smooth). -->
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>✦ BLACKPINK</span><span>✦ TWICE</span><span>✦ aespa</span><span>✦ IVE</span><span>✦ LE SSERAFIM</span><span>✦ NewJeans</span><span>✦ Red Velvet</span><span>✦ Girls' Generation</span><span>✦ ITZY</span><span>✦ BABYMONSTER</span><span>✦ (G)I-DLE</span><span>✦ STAYC</span><span>✦ ILLIT</span><span>✦ KATSEYE</span><span>✦ UNIS</span><span>✦ BLACKPINK</span><span>✦ TWICE</span><span>✦ aespa</span><span>✦ IVE</span><span>✦ LE SSERAFIM</span><span>✦ NewJeans</span><span>✦ Red Velvet</span><span>✦ Girls' Generation</span><span>✦ ITZY</span><span>✦ BABYMONSTER</span><span>✦ (G)I-DLE</span><span>✦ STAYC</span><span>✦ ILLIT</span><span>✦ KATSEYE</span><span>✦ UNIS</span><span>✦ BLACKPINK</span></div></div>
+<!-- SPOTLIGHT SLIDESHOW: one spot that auto-changes. features.js fills it with New Arrivals + Recommendations. Mark new products with  isNew:true  in script.js. -->
+<section class="spot-sec" id="spotlight" aria-roledescription="carousel" aria-label="New arrivals and recommendations" hidden>
+ <div class="spot" id="spot">
+  <div class="spot-track" id="spotTrack" aria-live="off"></div>
+  <button class="spot-nav spot-prev" id="spotPrev" type="button" aria-label="Previous slide">‹</button>
+  <button class="spot-nav spot-next" id="spotNext" type="button" aria-label="Next slide">›</button>
+  <div class="spot-bottom"><div class="spot-dots" id="spotDots"></div><button class="spot-pause" id="spotPause" type="button" aria-label="Pause slideshow">❚❚</button></div>
+  <div class="spot-bar"><i id="spotBar"></i></div>
+ </div>
+</section>
+<!-- VOUCHERS SECTION: the cards are made by script.js (VOUCHERS list). Only the title and subtitle are here. -->
+<section class="vouchers" id="vouchers"><h2>Vouchers &amp; Discounts</h2><p class="sub">Tap a voucher to copy its code, then paste it in your cart at checkout.</p><div class="v-grid" id="voucherList"></div></section>
+<!-- SHOP: search box, group/sort dropdowns, category buttons and the product grid. Product cards are created by script.js. -->
+<main id="shop">
+ <div class="toolbar"><h2>Shop Collection</h2><div class="tools"><input class="search" id="search" placeholder="Search merch or group..." oninput="animateNext=true;renderProducts()"><select class="search" id="groupSel" onchange="animateNext=true;renderProducts()" aria-label="Filter by group"></select><select class="search" id="sort" onchange="animateNext=true;renderProducts()" aria-label="Sort"><option value="feat">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="az">Name: A–Z</option></select></div></div>
+ <div class="filters" id="filters"></div>
+ <div class="result-count" id="resultCount"></div>
+ <div class="products" id="products"></div>
+</main>
+<!-- ABOUT: description text at the bottom of the page. -->
+<section id="about" class="about"><h3>About  EverAfter</h3><p>Fan-made demo storefront for a school project. Product images are represented with emojis. Album and lightstick titles are based on real releases, but EverAfter is not an official seller, and prices and stock are made up. This demo does not process real payments.</p></section>
+<!-- FOOTER: signature line and shop name. -->
+<footer><span class="sig">Made with love for K-pop fans</span>EverAfter Demo Store</footer>
+<!-- CART POPUP: opens from the cart button. Items, voucher box and checkout form are filled in by script.js. -->
+<div class="overlay" id="cartOverlay" onclick="outsideClose(event,'cartOverlay')"><div class="modal">
+ <div class="modal-head"><h2>Your Cart 🛍️</h2><button class="close" onclick="closeCart()">×</button></div>
+ <div id="cartContents"></div>
+ <div id="checkoutArea"></div>
+</div></div>
+<!-- TOAST: the small message bubble ("added to cart", etc). Text is set by script.js. -->
+<div class="toast" id="toast"></div>
+<!-- YOUTUBE MINI VIDEO: the song is loaded here by script.js (change the song with YT_ID in script.js). -->
+<div class="yt-wrap hide" id="ytWrap"><div class="yt-box"><div id="ytPlayer"></div></div></div>
+<!-- MUSIC PLAYER BAR: play/pause, next, show video, volume. Fixed at the bottom-left. -->
+<div class="player idle" id="player" role="region" aria-label="Background music">
+ <button class="p-btn p-main" id="pPlay" aria-label="Play music">▶</button>
+ <div class="p-info"><div class="p-title" id="pTitle">Tap to play K-pop vibes</div><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+ <button class="p-btn" id="pNext" aria-label="Next track">⏭</button>
+ <button class="p-btn" id="pVid" aria-label="Show or hide video" title="Show / hide video">🎬</button>
+ <input type="range" id="pVol" min="0" max="100" value="55" aria-label="Volume">
+</div>
+<script src="script.js"></script>
+<!-- UPGRADE: slideshow. Keep AFTER script.js. -->
+<script src="features.js"></script>
+<!-- UPGRADE: login / create account. Keep AFTER script.js. -->
+<script src="auth.js"></script>
+</body>
+</html>
