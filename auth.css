@@ -1,0 +1,61 @@
+/* ===========================================================
+   EverAfter  -  auth.css  (look of the Login / Create account popup)
+   Uses the same color names as style.css, so light/dark mode works.
+   =========================================================== */
+.acct-btn{border:1px solid var(--line);border-radius:22px;padding:10px 15px;background:var(--btn2);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .2s,transform .2s}
+.acct-btn:hover{background:var(--btn2h);transform:translateY(-1px)}
+.acct-btn.in{border-color:var(--pink);color:var(--pink)}
+#authOverlay{z-index:12}
+.auth-modal{width:min(440px,100%)}
+.auth-tabs{display:flex;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:4px;margin:14px 0 4px}
+.auth-tabs button{flex:1;border:0;border-radius:10px;padding:10px;background:transparent;color:var(--muted);font:inherit;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
+.auth-tabs button.on{background:var(--grad);color:#1a0f24}
+.auth-modal form{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.auth-modal label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--muted)}
+.auth-modal input[type=text],.auth-modal input[type=email],.auth-modal input[type=tel],.auth-modal input[type=password],.auth-modal textarea{width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-weight:400;outline:none;transition:border-color .2s,box-shadow .2s}
+.auth-modal textarea{min-height:70px;resize:vertical}
+.auth-modal input:focus,.auth-modal textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px #ffb6d933}
+.auth-modal input[readonly]{opacity:.65}
+.auth-modal .bad-field{border-color:var(--bad)}
+.pw{position:relative;display:block}
+.pw input{padding-right:46px!important}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:16px;padding:6px 8px;border-radius:8px}
+.eye:hover{color:var(--pink)}
+.auth-modal label.chk{flex-direction:row;align-items:flex-start;gap:9px;font-weight:400;font-size:13px;line-height:1.4}
+.auth-modal label.chk input{margin-top:2px;accent-color:var(--rose)}
+.strength{display:flex;gap:4px;margin-top:2px}
+.strength i{flex:1;height:5px;border-radius:4px;background:var(--chip-off);transition:background .25s}
+.strength[data-s="1"] i:nth-child(-n+1){background:var(--bad)}
+.strength[data-s="2"] i:nth-child(-n+2){background:#ffb86b}
+.strength[data-s="3"] i:nth-child(-n+3){background:#e6d66b}
+.strength[data-s="4"] i:nth-child(-n+4){background:var(--ok)}
+.str-txt{font-size:12px;font-weight:400;color:var(--muted);min-height:16px}
+.auth-err{color:var(--bad);font-size:13px;line-height:1.5;min-height:0}
+.auth-err:empty{display:none}
+.auth-err ul{margin:0;padding-left:18px}
+.auth-msg{margin-top:12px;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;background:var(--panel2);border:1px solid #ffb6d977;color:var(--ink)}
+.auth-primary{border:0;border-radius:14px;padding:13px;background:var(--grad);color:#1a0f24;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 0 18px #ffb6d94d;transition:transform .15s}
+.auth-primary:hover{transform:translateY(-1px)}.auth-primary:active{transform:scale(.97)}
+.auth-primary:disabled{opacity:.6;cursor:wait}
+.auth-ghost{border:1px solid var(--line);border-radius:14px;padding:11px;background:var(--btn2);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.auth-ghost:hover{background:var(--btn2h)}
+.auth-danger{border:1px solid var(--bad);border-radius:14px;padding:11px;background:transparent;color:var(--bad);font:inherit;font-weight:700;cursor:pointer}
+.auth-alt{text-align:center;font-size:13px;color:var(--muted);margin:14px 0 0}
+.auth-alt a{color:var(--pink);font-weight:700;text-decoration:none}
+.auth-alt a:hover{text-decoration:underline}
+.auth-hello{display:flex;align-items:center;gap:12px;margin:14px 0 4px}
+.auth-avatar{width:48px;height:48px;border-radius:50%;background:var(--grad);color:#1a0f24;display:grid;place-items:center;font-weight:700;font-size:20px;flex:none}
+.auth-hello b{display:block;font-size:16px}.auth-hello small{color:var(--muted);word-break:break-all}
+.auth-sec{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.auth-sec h4{margin:0 0 2px;font-size:14px;color:var(--pink)}
+.auth-row{display:flex;gap:10px;flex-wrap:wrap}.auth-row>*{flex:1}
+.order{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:13px;line-height:1.5}
+.order .o-top{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.order .o-top span:last-child{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.order small{color:var(--muted)}
+.order ul{margin:6px 0 0;padding-left:18px;color:var(--muted)}
+.auth-empty{text-align:center;color:var(--muted);padding:26px 8px;font-size:14px}
+/* the login note inside the checkout form */
+.auth-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--muted);margin-bottom:10px}
+.auth-strip button{border:0;border-radius:18px;padding:8px 14px;background:var(--grad);color:#1a0f24;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+@media(max-width:600px){.acct-btn{max-width:92px;padding:9px 11px;font-size:13px}}

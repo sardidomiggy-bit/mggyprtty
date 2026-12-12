@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<!--
+ ===========================================================
+  MGY BLOOM SHOP  -  index.html  (the page STRUCTURE / text)
+ ===========================================================
+  This file holds the words and layout blocks of the page.
+  It uses 2 other files that must stay in the SAME folder:
+    style.css  -> colors, fonts, spacing, animations
+    script.js  -> products, cart, vouchers, music
+  Tips:
+   - Change shop text (headings, About, footer) right here.
+   - Products are NOT here. Add or edit them in script.js.
+   - Keep the id="..." names the same, script.js needs them.
+ ===========================================================
+-->
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0810">
+<meta name="color-scheme" content="dark">
+<!-- THEME: runs before the page is drawn so there is no flash. It loads the saved choice.
+     To make LIGHT the default for new visitors, change "dark" to "light" on the next line. -->
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("mgy_theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<title>M:SEOUL | K-pop Merch Shop</title>
+<style>
+/* ===========================================================
+   MGY BLOOM SHOP  -  style.css  (how everything LOOKS)
+   ===========================================================
+   Quick guide:
+   1. COLORS  -> change the values inside  :root { ... }  (top of file).
+      One change updates the whole shop.
+   2. FONTS   -> --script is the calligraphy font. To change it, edit the
+      @import line below and the --script value.
+   3. SIZES   -> font-size, padding and gap numbers control spacing.
+   4. PHONES  -> the  @media(max-width:600px)  block near the bottom
+      holds the phone-size rules.
+   5. ANIMATIONS -> find the "animations" section. Delete an
+      "animation:" line to turn that effect off.
+   Colors are written like #ffb6d9 (hex). Search "hex color picker"
+   online to find new ones.
+   =========================================================== */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&family=Great+Vibes&family=Parisienne&family=Dancing+Script:wght@600;700&display=swap');
+/* ---- COLORS & FONTS (edit these first) ----
+   --black/--panel : page + card backgrounds | --pink/--lilac : highlight colors
+   --grad : the pink-to-purple gradient used on buttons and prices | --ink : main text color */
+:root{--script:'Great Vibes','Parisienne','Dancing Script',cursive;--script2:'Parisienne','Dancing Script',cursive;--black:#0b0810;--panel:#16101d;--panel2:#1f1728;--line:#30243c;--ink:#f6eef9;--muted:#a99bb5;--pink:#ffb6d9;--rose:#ff8cc6;--lilac:#c9b3ff;--grad:linear-gradient(135deg,#ffc2e2,#c9b3ff);
+--grad-text:linear-gradient(135deg,#ffc2e2,#c9b3ff);--title:#fff;--hero-p:#cdbfd8;--chrome:#0b0810d9;--bar:#000;--ph:#7d6f8a;--thumb:#3a2a4a;--glow1:#3a1f4d66;--glow2:#4d1f3a44;
+--hero-bg:radial-gradient(500px 300px at 85% 40%,#ff8cc633,transparent 70%),radial-gradient(500px 320px at 20% 110%,#c9b3ff2e,transparent 70%),linear-gradient(120deg,#0d0812,#1d0e2a 60%,#2a1340);
+--shadow:#0006;--pic-bg:linear-gradient(135deg,#2a1a38,#17101f);--stub:linear-gradient(135deg,#2a1a38,#1b1226);--ok:#7ce6b3;--bad:#ff86a5;--chip-off:#3a2d47;--dis-bg:#241b2e;--dis-text:#6f627c;--scrim:#050209bf;--btn2:#2a2033;--btn2h:#3a2a4a;--sel:#2a1a38;--player:#16101df2;color-scheme:dark}
+/* ---- LIGHT MODE COLORS: used when the header button switches to light. Same names as above, light values. ---- */
+:root[data-theme="light"]{--black:#fff8fc;--panel:#ffffff;--panel2:#fbf1f8;--line:#efdcea;--ink:#2a1733;--muted:#74647f;--pink:#c2338c;--rose:#d6409f;--lilac:#7a55d6;--grad:linear-gradient(135deg,#ffb3da,#c8aaff);
+--grad-text:linear-gradient(135deg,#d6409f,#7b52e0);--title:#2a1733;--hero-p:#5d4a6b;--chrome:#fffafcdd;--bar:#fbe6f3;--ph:#a493b1;--thumb:#e4c8df;--glow1:#f6cdee77;--glow2:#d9cdff66;
+--hero-bg:radial-gradient(500px 300px at 85% 40%,#ffb3da55,transparent 70%),radial-gradient(500px 320px at 20% 110%,#c8aaff44,transparent 70%),linear-gradient(120deg,#fff1f9,#f4ecff 60%,#ebe0ff);
+--shadow:#b0529622;--pic-bg:linear-gradient(135deg,#fde8f5,#efe8ff);--stub:linear-gradient(135deg,#fde8f5,#f0e8ff);--ok:#1f9d6b;--bad:#d6336c;--chip-off:#eadfef;--dis-bg:#f1e8f0;--dis-text:#a898b3;--scrim:#2a173380;--btn2:#f5e6f2;--btn2h:#ebd3e6;--sel:#fdeaf6;--player:#ffffffee;color-scheme:light}
+/* ---- PAGE BASICS: body background, text color, scrollbar ---- */
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(900px 520px at 90% -5%,var(--glow1),transparent 60%),radial-gradient(700px 420px at 0 35%,var(--glow2),transparent 60%),var(--black);background-attachment:fixed}
+::selection{background:var(--pink);color:#000}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--black)}::-webkit-scrollbar-thumb{background:var(--thumb);border-radius:6px}
+/* ---- HEADER: logo, menu links, cart button (sticks to the top) ---- */
+header{position:sticky;top:0;z-index:5;background:var(--chrome);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:15px 6%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:var(--script);font-size:38px;line-height:1;font-weight:400;color:var(--title);letter-spacing:.5px;transition:transform .25s}
+.logo span{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo:hover{transform:scale(1.05) rotate(-1deg)}
+nav{display:flex;gap:20px;align-items:center}nav a{color:var(--muted);text-decoration:none;font-size:14px;transition:color .2s}nav a:hover{color:var(--pink)}
+.cart-btn{border:0;border-radius:22px;padding:11px 17px;background:var(--grad);color:#1a0f24;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 0 18px #ffb6d955}
+/* ---- HERO: big welcome banner. The heading uses the script font. ---- */
+.hero{position:relative;overflow:hidden;padding:60px 6%;display:flex;align-items:center;justify-content:space-between;gap:25px;background:var(--hero-bg);border-bottom:1px solid var(--line)}
+.hero-text,.hero-art{position:relative;z-index:1}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(34px,5.4vw,60px);margin:0 0 14px;line-height:1.08;color:var(--title)}
+.hero h1 em{font-family:var(--script);font-weight:400;font-size:1.22em;line-height:1.05;display:inline-block;font-style:normal;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:520px;color:var(--hero-p);line-height:1.7}
+.hero .tag{display:inline-block;border:1px solid #ffb6d977;background:#ffb6d915;border-radius:30px;padding:8px 14px;color:var(--pink);font-size:13px;margin-bottom:16px}
+.hero .script-line{font-family:var(--script2);font-size:26px;color:var(--pink);margin:-4px 0 6px;opacity:.95}
+.hero-cta{display:inline-block;margin-top:6px;background:var(--grad);color:#1a0f24;text-decoration:none;padding:13px 26px;border-radius:28px;font-weight:700;box-shadow:0 8px 24px #ffb6d940;transition:transform .2s,box-shadow .2s}
+.hero-cta:hover{transform:translateY(-3px);box-shadow:0 12px 30px #ffb6d966}
+.hero-art{font-size:clamp(70px,10vw,120px);filter:drop-shadow(0 0 22px #ff8cc680)}
+.petals{position:absolute;inset:0;pointer-events:none;z-index:0}
+.petals span{position:absolute;top:-30px;left:var(--x);font-size:var(--s);color:var(--pink);opacity:.5;animation:fall var(--d) linear infinite;animation-delay:var(--w)}
+/* ---- MARQUEE: scrolling group-name strip. Change animation time (32s) to speed up/slow down. ---- */
+.marquee{overflow:hidden;background:var(--bar);border-bottom:1px solid var(--line);padding:13px 0;white-space:nowrap}
+.marquee-track{display:inline-flex;animation:marquee 32s linear infinite}
+.marquee span{margin-right:34px;font-weight:700;letter-spacing:2px;font-size:12px;text-transform:uppercase;color:var(--muted)}
+.marquee span:nth-child(3n+1){color:var(--pink)}.marquee span:nth-child(3n+2){color:var(--lilac)}
+/* ---- TOOLBAR: 'Shop Collection' title, search box, dropdowns, category buttons ---- */
+main{padding:38px 6% 60px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:22px}
+.toolbar h2{font-family:var(--script);font-weight:400;margin:0;font-size:46px;line-height:1.05;color:var(--title)}
+.toolbar h2::after{content:"";display:block;width:52px;height:3px;border-radius:3px;background:var(--grad);margin-top:8px}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.search,.filter{padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;transition:border-color .2s,box-shadow .2s}
+.search::placeholder{color:var(--ph)}
+.search:focus{outline:0;border-color:var(--pink);box-shadow:0 0 0 3px #ffb6d92a}
+select option{background:var(--panel);color:var(--ink)}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+.filter-chip{border:1px solid var(--line);background:var(--panel);border-radius:22px;padding:8px 16px;cursor:pointer;color:var(--muted);font:inherit;font-size:14px;transition:transform .15s,border-color .2s,color .2s}
+.filter-chip:hover{transform:translateY(-2px);border-color:var(--lilac);color:var(--ink)}
+.filter-chip.active{background:var(--grad);border-color:transparent;color:#1a0f24;font-weight:700}
+.result-count{font-size:13px;color:var(--muted);margin:-6px 0 16px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px}
+/* ---- PRODUCT CARDS: grid, card look, picture area, price, stock text ---- */
+/* Tip: minmax(220px,1fr) = minimum card width. Make it bigger for fewer, larger cards. */
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.product{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px var(--shadow);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s}
+.product:hover{transform:translateY(-6px);border-color:#ffb6d988;box-shadow:0 0 0 1px #ffb6d933,0 18px 40px #ff8cc626}
+.product.animate{animation:cardIn .5s ease both;animation-delay:calc(var(--i) * 45ms)}
+.product-img{height:180px;display:flex;align-items:center;justify-content:center;font-size:80px;overflow:hidden;background:radial-gradient(circle at 50% 55%,#ff8cc633,transparent 62%),var(--pic-bg)}
+.product-img span{display:inline-block;transition:transform .35s;filter:drop-shadow(0 6px 14px #0008)}
+.product:hover .product-img span{transform:scale(1.18) rotate(-6deg)}
+/* Real product photos: shown whole on a white background, like a normal online shop.
+   Change object-fit:contain to cover if you want the photo to fill the area (it will be cropped). */
+.product-img.has-img{background:#fff}
+.product-img img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .4s}
+.product:hover .product-img img{transform:scale(1.07)}
+.thumb{width:36px;height:36px;object-fit:cover;border-radius:8px;vertical-align:middle;margin-right:8px}
+.product-info{padding:16px;display:flex;flex-direction:column;flex:1}
+.product h3{font-family:'DM Sans',sans-serif}
+.category{font-size:11px;color:var(--pink);text-transform:uppercase;letter-spacing:1.2px}
+.product h3{margin:7px 0;font-size:17px;color:var(--title);line-height:1.3}
+.product p{margin:0 0 10px;color:var(--muted);font-size:13px;line-height:1.45}
+.price{font-size:20px;font-weight:700;margin:4px 0 10px;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
+.stock{font-size:12px;margin-bottom:12px}.available{color:var(--ok)}.unavailable{color:var(--bad)}
+.badge{position:absolute;top:12px;left:12px;z-index:1;background:var(--grad);color:#1a0f24;font-size:11px;font-weight:700;padding:4px 10px;border-radius:14px}
+.badge.low{background:#ffd27a}.badge.out{background:var(--chip-off);color:var(--muted)}
+/* ---- BUTTONS: Add to Cart (outlined) and Buy Now (filled) ---- */
+.btn-row{display:flex;gap:8px;margin-top:auto}
+.add-btn,.buy-btn{flex:1;font:inherit;font-size:13px;white-space:nowrap;font-weight:700;border-radius:11px;padding:11px 6px;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s,color .2s}
+.add-btn{background:transparent;color:var(--lilac);border:1px solid var(--lilac)}
+.add-btn:not(:disabled):hover{background:var(--lilac);color:#1a0f24;transform:translateY(-2px)}
+.add-btn:disabled{background:var(--dis-bg);border-color:var(--dis-bg);color:var(--dis-text);cursor:not-allowed}
+.buy-btn{border:0;background:var(--grad);color:#1a0f24}
+.buy-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #ffb6d955}
+.add-btn:active,.buy-btn:active,.checkout:active{transform:scale(.95)}
+/* ---- CART POPUP: window, cart items, quantity buttons, checkout form ---- */
+.overlay{display:none;position:fixed;inset:0;background:var(--scrim);backdrop-filter:blur(4px);z-index:10;align-items:center;justify-content:center;padding:16px}
+.overlay.open{display:flex;animation:fadeIn .2s ease}
+.modal{background:var(--panel);color:var(--ink);border:1px solid var(--line);width:min(540px,100%);max-height:90vh;overflow:auto;border-radius:20px;padding:22px;box-shadow:0 20px 70px #000a,0 0 40px #ff8cc61a}
+.overlay.open .modal{animation:popIn .3s ease}
+.modal-head{display:flex;justify-content:space-between;align-items:center}
+.modal-head h2{font-family:var(--script);font-weight:400;font-size:34px;margin:0;color:var(--title)}
+.close{border:0;background:var(--btn2);color:var(--pink);border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:18px;transition:background .2s}.close:hover{background:var(--btn2h)}
+.cart-list{margin:14px 0}
+.cart-item{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:12px 0;align-items:center;animation:fadeUp .3s ease both}
+.cart-item small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:7px}
+.qty button{border:0;background:var(--btn2);color:var(--pink);border-radius:7px;width:27px;height:27px;cursor:pointer;font-size:15px}.qty button:hover{background:var(--btn2h)}
+.total{display:flex;justify-content:space-between;font-size:18px;font-weight:bold;padding:12px 0}
+.total span:last-child{color:var(--pink)}
+form{display:grid;gap:11px;margin-top:10px}
+form h3{margin:6px 0 0;color:var(--title);font-family:var(--script2);font-weight:400;font-size:26px}
+form input,form textarea,form select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--ink);font:inherit}
+form input:focus,form textarea:focus{outline:0;border-color:var(--pink);box-shadow:0 0 0 3px #ffb6d92a}
+form input::placeholder,form textarea::placeholder{color:var(--ph)}
+form textarea{resize:vertical;min-height:70px}
+.pay-options{display:flex;gap:10px;flex-wrap:wrap}
+.pay-options label{border:1px solid var(--line);padding:10px 12px;border-radius:10px;cursor:pointer;color:var(--muted);transition:border-color .2s,background .2s}
+.pay-options label:has(input:checked){border-color:var(--pink);background:var(--sel);color:var(--ink)}
+.pay-options input{width:auto;accent-color:#ffb6d9}
+.checkout{width:100%;padding:13px;border:0;border-radius:12px;background:var(--grad);color:#1a0f24;font:inherit;font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.checkout:hover{box-shadow:0 8px 20px #ffb6d955}
+.notice{font-size:12px;color:var(--muted);background:var(--panel2);padding:10px;border-radius:9px;border:1px solid var(--line)}
+/* ---- ABOUT, FOOTER and TOAST message bubble ---- */
+.about{padding:0 6% 38px;color:var(--muted);line-height:1.7}
+.about h3{font-family:var(--script);font-weight:400;color:var(--title);font-size:36px;margin-bottom:6px}
+footer .sig{display:block;font-family:var(--script);font-size:30px;color:var(--pink);margin-bottom:2px}
+footer{text-align:center;color:var(--muted);padding:24px;border-top:1px solid var(--line);background:var(--bar)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--panel2);color:var(--ink);border:1px solid #ffb6d977;padding:12px 18px;border-radius:25px;opacity:0;transition:.25s;z-index:20;pointer-events:none;box-shadow:0 8px 30px #000a,0 0 18px #ffb6d933}
+.toast.show{opacity:1}
+/* ---- ANIMATIONS: @keyframes define the moves, the lines below choose where they are used ---- */
+.cart-btn.bump{animation:bump .4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes cardIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes floaty{50%{transform:translateY(-12px)}}
+@keyframes pulse{50%{transform:scale(1.05)}}
+@keyframes bump{30%{transform:scale(1.18) rotate(-3deg)}60%{transform:scale(.96)}}
+@keyframes fall{to{transform:translateY(480px) rotate(360deg);opacity:0}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.hero-text{animation:fadeUp .8s ease both}
+.hero-art{animation:floaty 3.5s ease-in-out infinite}
+.hero .tag{animation:pulse 2.6s ease-in-out infinite}
+/* ---- VOUCHERS: top announcement bar, voucher ticket cards, cart voucher box, totals ---- */
+.announce{background:var(--grad);color:#1a0f24;text-align:center;font-size:13px;font-weight:700;padding:8px 12px}
+.announce b{background:#1a0f24;color:#ffb6d9;padding:2px 8px;border-radius:10px;letter-spacing:1px;margin:0 2px}
+.vouchers{padding:34px 6% 0}
+.vouchers h2{font-family:var(--script);font-weight:400;font-size:46px;line-height:1.05;margin:0 0 4px;color:var(--title)}
+.vouchers .sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+.v-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.v-card{position:relative;display:flex;align-items:stretch;background:var(--panel);border:1px dashed #ffb6d988;border-radius:16px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.v-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #ff8cc62a}
+.v-card::before,.v-card::after{content:"";position:absolute;left:96px;width:16px;height:16px;border-radius:50%;background:var(--black);border:1px dashed #ffb6d988}
+.v-card::before{top:-9px}.v-card::after{bottom:-9px}
+.v-off{flex:0 0 104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:14px 6px;background:var(--stub);border-right:1px dashed #ffb6d988;text-align:center}
+.v-off b{font-family:var(--script);font-weight:400;font-size:30px;line-height:1;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.v-off span{font-size:10px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.v-body{flex:1;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.v-body p{margin:0;font-size:13px;color:var(--muted);line-height:1.35}
+.v-code{display:inline-block;font-weight:700;letter-spacing:1.5px;color:var(--pink);font-size:13px}
+.v-copy{align-self:flex-start;border:1px solid var(--lilac);background:transparent;color:var(--lilac);font:inherit;font-size:12px;font-weight:700;border-radius:20px;padding:5px 12px;cursor:pointer;transition:background .2s,color .2s}
+.v-copy:hover{background:var(--lilac);color:#1a0f24}
+.cart-v{margin:10px 0 4px}
+.v-row{display:flex;gap:8px}
+.v-row input{flex:1;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--ink);font:inherit;text-transform:uppercase;letter-spacing:1px}
+.v-row input:focus{outline:0;border-color:var(--pink);box-shadow:0 0 0 3px #ffb6d92a}
+.v-row button{border:0;border-radius:10px;padding:0 16px;background:var(--grad);color:#1a0f24;font:inherit;font-weight:700;cursor:pointer}
+.v-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.v-chip{border:1px dashed #ffb6d988;background:transparent;color:var(--pink);font:inherit;font-size:12px;font-weight:700;border-radius:18px;padding:5px 11px;cursor:pointer;letter-spacing:.5px}
+.v-chip:disabled{opacity:.4;cursor:not-allowed;border-color:var(--line);color:var(--muted)}
+.v-chip:not(:disabled):hover{background:#ffb6d91c}
+.v-applied{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#7ce6b31a;border:1px solid #7ce6b355;color:var(--ok);border-radius:10px;padding:9px 12px;font-size:13px;margin-top:9px}
+.v-applied button{border:0;background:transparent;color:var(--pink);cursor:pointer;font:inherit;font-size:12px;text-decoration:underline}
+.sum-row{display:flex;justify-content:space-between;padding:4px 0;font-size:14px;color:var(--muted)}
+.sum-row.disc{color:var(--ok)}
+.ship-bar{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--muted);margin-top:10px}
+.ship-bar .track{height:6px;background:var(--line);border-radius:6px;margin-top:7px;overflow:hidden}
+.ship-bar .fill{height:100%;background:var(--grad);transition:width .35s}
+/* ---- YOUTUBE MINI VIDEO box (shows above the music bar) ---- */
+.yt-wrap{position:fixed;left:16px;bottom:78px;z-index:14;width:240px;border-radius:14px;overflow:hidden;border:1px solid #ffb6d966;box-shadow:0 8px 30px #000a,0 0 22px #ff8cc626;background:#000;transition:transform .25s,opacity .25s}
+.yt-wrap.hide{transform:translateY(20px);opacity:0;pointer-events:none}
+.yt-box{width:240px;height:135px}
+.yt-box iframe{width:100%;height:100%;display:block}
+.yt-note{font-size:11px;color:var(--muted);padding:6px 10px;background:var(--panel)}
+/* ---- MUSIC PLAYER BAR (bottom-left) and the moving equalizer bars ---- */
+.player{position:fixed;left:16px;bottom:16px;z-index:15;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;background:var(--player);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #ffb6d966;border-radius:40px;box-shadow:0 8px 30px #000a,0 0 22px #ff8cc626;max-width:calc(100vw - 32px)}
+.p-btn{border:0;cursor:pointer;color:var(--pink);background:var(--btn2);width:34px;height:34px;border-radius:50%;font-size:14px;flex:none;transition:transform .15s,background .2s}
+.p-btn:hover{background:var(--btn2h);transform:scale(1.08)}
+.p-main{width:42px;height:42px;background:var(--grad);color:#1a0f24;font-size:16px}
+.p-main:hover{background:var(--grad)}
+.player.idle .p-main{animation:pulseGlow 1.8s ease-in-out infinite}
+.p-info{display:flex;flex-direction:column;gap:5px;min-width:0}
+.p-title{font-size:12px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px}
+.eq{display:flex;gap:3px;align-items:flex-end;height:12px}
+.eq i{display:block;width:3px;height:3px;border-radius:2px;background:var(--grad)}
+.player.playing .eq i{animation:eq .9s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}.eq i:nth-child(4){animation-delay:-.15s}
+#pVol{width:72px;accent-color:#ffb6d9;cursor:pointer}
+@keyframes eq{0%,100%{height:3px}50%{height:12px}}
+@keyframes pulseGlow{50%{box-shadow:0 0 0 9px #ffb6d933}}
+/* ---- LIGHT / DARK SWITCH BUTTON (in the header). The two color sets are at the top of this file. ---- */
+:root[data-theme="light"] ::selection{color:#fff}
+.theme-btn{border:0;cursor:pointer;width:40px;height:40px;border-radius:50%;background:var(--btn2);color:var(--pink);font-size:18px;line-height:1;display:grid;place-items:center;flex:none;transition:transform .25s,background .2s}
+.theme-btn:hover{background:var(--btn2h);transform:rotate(20deg) scale(1.08)}
+html.theme-anim *{transition:background-color .35s,color .35s,border-color .35s,box-shadow .35s!important}
+/* ---- PHONE LAYOUT: everything inside applies only on screens 600px wide or smaller ---- */
+@media(max-width:600px){
+ .announce{font-size:12px}.vouchers{padding:26px 4% 0}.vouchers h2{font-size:38px}
+ .yt-wrap{left:10px;bottom:70px;width:200px}.yt-box{width:200px;height:113px}
+ .logo{font-size:30px}.toolbar h2{font-size:38px}.hero .script-line{font-size:22px}
+ .player{left:10px;bottom:10px;padding:6px 10px 6px 6px}#pVol{display:none}.p-title{max-width:120px}.toast{bottom:78px}
+ header{padding:12px 4%;gap:8px}.logo{font-size:20px}.cart-btn{padding:10px 12px;font-size:13px}
+ nav{gap:6px}nav a{display:none}
+ .hero{padding:32px 5%}.hero-art{display:none}.hero h1{font-size:34px}.hero p{font-size:14px}
+ main{padding:26px 4% 45px}.about{padding-left:4%;padding-right:4%}
+ .toolbar{align-items:stretch;flex-direction:column}.toolbar h2{font-size:26px}
+ .tools{flex-direction:column;width:100%}.search{width:100%;min-width:0}
+ .filters{gap:7px}.filter-chip{padding:8px 12px;font-size:13px}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .product{border-radius:14px}.product-img{height:125px;font-size:58px}
+ .product-info{padding:11px}.product h3{font-size:14px}.product p{display:none}
+ .price{font-size:16px}.stock{font-size:11px}
+ .btn-row{flex-direction:column;gap:6px}.add-btn,.buy-btn{font-size:12px;padding:10px 6px}
+ .badge{top:8px;left:8px;font-size:10px}
+ .overlay{padding:8px;align-items:flex-end}.modal{width:100%;max-height:92vh;border-radius:20px 20px 12px 12px;padding:17px}
+ .cart-item{font-size:13px}.qty button{width:30px;height:30px}
+ form input,form textarea,form select{font-size:16px}
+ .pay-options{flex-direction:column}.pay-options label{width:100%}
+ footer{font-size:12px;padding:20px}
+}
+/* ---- ACCESSIBILITY: turns animations off for people whose device is set to 'reduce motion'.
+   Delete this one line if you want the animations to always play. ---- */
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+<link rel="stylesheet" href="features.css">
+<!-- UPGRADE: login / create account styles -->
+<style>
+/* ===========================================================
+   EverAfter  -  auth.css  (look of the Login / Create account popup)
+   Uses the same color names as style.css, so light/dark mode works.
+   =========================================================== */
+.acct-btn{border:1px solid var(--line);border-radius:22px;padding:10px 15px;background:var(--btn2);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .2s,transform .2s}
+.acct-btn:hover{background:var(--btn2h);transform:translateY(-1px)}
+.acct-btn.in{border-color:var(--pink);color:var(--pink)}
+#authOverlay{z-index:12}
+.auth-modal{width:min(440px,100%)}
+.auth-tabs{display:flex;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:4px;margin:14px 0 4px}
+.auth-tabs button{flex:1;border:0;border-radius:10px;padding:10px;background:transparent;color:var(--muted);font:inherit;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
+.auth-tabs button.on{background:var(--grad);color:#1a0f24}
+.auth-modal form{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.auth-modal label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--muted)}
+.auth-modal input[type=text],.auth-modal input[type=email],.auth-modal input[type=tel],.auth-modal input[type=password],.auth-modal textarea{width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-weight:400;outline:none;transition:border-color .2s,box-shadow .2s}
+.auth-modal textarea{min-height:70px;resize:vertical}
+.auth-modal input:focus,.auth-modal textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px #ffb6d933}
+.auth-modal input[readonly]{opacity:.65}
+.auth-modal .bad-field{border-color:var(--bad)}
+.pw{position:relative;display:block}
+.pw input{padding-right:46px!important}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:16px;padding:6px 8px;border-radius:8px}
+.eye:hover{color:var(--pink)}
+.auth-modal label.chk{flex-direction:row;align-items:flex-start;gap:9px;font-weight:400;font-size:13px;line-height:1.4}
+.auth-modal label.chk input{margin-top:2px;accent-color:var(--rose)}
+.strength{display:flex;gap:4px;margin-top:2px}
+.strength i{flex:1;height:5px;border-radius:4px;background:var(--chip-off);transition:background .25s}
+.strength[data-s="1"] i:nth-child(-n+1){background:var(--bad)}
+.strength[data-s="2"] i:nth-child(-n+2){background:#ffb86b}
+.strength[data-s="3"] i:nth-child(-n+3){background:#e6d66b}
+.strength[data-s="4"] i:nth-child(-n+4){background:var(--ok)}
+.str-txt{font-size:12px;font-weight:400;color:var(--muted);min-height:16px}
+.auth-err{color:var(--bad);font-size:13px;line-height:1.5;min-height:0}
+.auth-err:empty{display:none}
+.auth-err ul{margin:0;padding-left:18px}
+.auth-msg{margin-top:12px;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;background:var(--panel2);border:1px solid #ffb6d977;color:var(--ink)}
+.auth-primary{border:0;border-radius:14px;padding:13px;background:var(--grad);color:#1a0f24;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 0 18px #ffb6d94d;transition:transform .15s}
+.auth-primary:hover{transform:translateY(-1px)}.auth-primary:active{transform:scale(.97)}
+.auth-primary:disabled{opacity:.6;cursor:wait}
+.auth-ghost{border:1px solid var(--line);border-radius:14px;padding:11px;background:var(--btn2);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.auth-ghost:hover{background:var(--btn2h)}
+.auth-danger{border:1px solid var(--bad);border-radius:14px;padding:11px;background:transparent;color:var(--bad);font:inherit;font-weight:700;cursor:pointer}
+.auth-alt{text-align:center;font-size:13px;color:var(--muted);margin:14px 0 0}
+.auth-alt a{color:var(--pink);font-weight:700;text-decoration:none}
+.auth-alt a:hover{text-decoration:underline}
+.auth-hello{display:flex;align-items:center;gap:12px;margin:14px 0 4px}
+.auth-avatar{width:48px;height:48px;border-radius:50%;background:var(--grad);color:#1a0f24;display:grid;place-items:center;font-weight:700;font-size:20px;flex:none}
+.auth-hello b{display:block;font-size:16px}.auth-hello small{color:var(--muted);word-break:break-all}
+.auth-sec{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.auth-sec h4{margin:0 0 2px;font-size:14px;color:var(--pink)}
+.auth-row{display:flex;gap:10px;flex-wrap:wrap}.auth-row>*{flex:1}
+.order{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:13px;line-height:1.5}
+.order .o-top{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.order .o-top span:last-child{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.order small{color:var(--muted)}
+.order ul{margin:6px 0 0;padding-left:18px;color:var(--muted)}
+.auth-empty{text-align:center;color:var(--muted);padding:26px 8px;font-size:14px}
+/* the login note inside the checkout form */
+.auth-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--muted);margin-bottom:10px}
+.auth-strip button{border:0;border-radius:18px;padding:8px 14px;background:var(--grad);color:#1a0f24;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+@media(max-width:600px){.acct-btn{max-width:92px;padding:9px 11px;font-size:13px}}
+
+</style>
+</head>
+<body>
+<!-- TOP BAR: the pink strip with the voucher announcement. Edit the text or code here. -->
+<div class="announce">🎟️ Use code <b>MGY10</b> for 10% off · Free shipping on orders over ₱1,500</div>
+<!-- HEADER: shop logo (MGY Bloom) + menu links + cart button. Rename the shop here. -->
+<header>
+  <div class="logo">Ever <span>After</span> ✿</div>
+  <nav><a href="#spotlight">New</a><a href="#vouchers">Vouchers</a><a href="#shop">Shop</a><a href="#about">About</a><button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to light mode" title="Switch light / dark mode">☀️</button><button class="acct-btn" id="acctBtn" type="button" aria-haspopup="dialog">👤 Login</button><button class="cart-btn" onclick="openCart()">🛒 Cart <span id="cartCount">0</span></button></nav>
+</header>
+<!-- HERO: big welcome banner. Change the headline, tagline and button text. The falling flowers are the <span>s in .petals. -->
+<section class="hero">
+ <div class="petals" aria-hidden="true"><span style="--x:6%;--d:9s;--w:0s;--s:16px">✿</span><span style="--x:18%;--d:12s;--w:2s;--s:22px">❀</span><span style="--x:30%;--d:10s;--w:5s;--s:14px">✿</span><span style="--x:44%;--d:13s;--w:1s;--s:20px">❀</span><span style="--x:58%;--d:9s;--w:4s;--s:16px">✿</span><span style="--x:70%;--d:11s;--w:7s;--s:24px">❀</span><span style="--x:82%;--d:10s;--w:3s;--s:15px">✿</span><span style="--x:92%;--d:12s;--w:6s;--s:19px">❀</span></div>
+ <div class="hero-text"><span class="tag">♡ Your favorite idols, in one place ♡</span><div class="script-line">welcome to EverAfter</div><h1>Bloom with your<br><em>favorite K-pop girls</em></h1><p>Real album releases from BLACKPINK to KATSEYE and UNIS, official lightsticks, and cute collectibles for your fangirl collection. Find your next favorite!</p><a href="#shop" class="hero-cta">Explore merch ↓</a></div>
+ <div class="hero-art">🎀💿✨</div>
+</section>
+<!-- SCROLLING STRIP: group names that slide across. Add a group by copying one <span> (inside BOTH halves so the loop is smooth). -->
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>✦ BLACKPINK</span><span>✦ TWICE</span><span>✦ aespa</span><span>✦ IVE</span><span>✦ LE SSERAFIM</span><span>✦ NewJeans</span><span>✦ Red Velvet</span><span>✦ Girls' Generation</span><span>✦ ITZY</span><span>✦ BABYMONSTER</span><span>✦ (G)I-DLE</span><span>✦ STAYC</span><span>✦ ILLIT</span><span>✦ KATSEYE</span><span>✦ UNIS</span><span>✦ BLACKPINK</span><span>✦ TWICE</span><span>✦ aespa</span><span>✦ IVE</span><span>✦ LE SSERAFIM</span><span>✦ NewJeans</span><span>✦ Red Velvet</span><span>✦ Girls' Generation</span><span>✦ ITZY</span><span>✦ BABYMONSTER</span><span>✦ (G)I-DLE</span><span>✦ STAYC</span><span>✦ ILLIT</span><span>✦ KATSEYE</span><span>✦ UNIS</span><span>✦ BLACKPINK</span></div></div>
+<!-- SPOTLIGHT SLIDESHOW: one spot that auto-changes. features.js fills it with New Arrivals + Recommendations. Mark new products with  isNew:true  in script.js. -->
+<section class="spot-sec" id="spotlight" aria-roledescription="carousel" aria-label="New arrivals and recommendations" hidden>
+ <div class="spot" id="spot">
+  <div class="spot-track" id="spotTrack" aria-live="off"></div>
+  <button class="spot-nav spot-prev" id="spotPrev" type="button" aria-label="Previous slide">‹</button>
+  <button class="spot-nav spot-next" id="spotNext" type="button" aria-label="Next slide">›</button>
+  <div class="spot-bottom"><div class="spot-dots" id="spotDots"></div><button class="spot-pause" id="spotPause" type="button" aria-label="Pause slideshow">❚❚</button></div>
+  <div class="spot-bar"><i id="spotBar"></i></div>
+ </div>
+</section>
+<!-- VOUCHERS SECTION: the cards are made by script.js (VOUCHERS list). Only the title and subtitle are here. -->
+<section class="vouchers" id="vouchers"><h2>Vouchers &amp; Discounts</h2><p class="sub">Tap a voucher to copy its code, then paste it in your cart at checkout.</p><div class="v-grid" id="voucherList"></div></section>
+<!-- SHOP: search box, group/sort dropdowns, category buttons and the product grid. Product cards are created by script.js. -->
+<main id="shop">
+ <div class="toolbar"><h2>Shop Collection</h2><div class="tools"><input class="search" id="search" placeholder="Search merch or group..." oninput="animateNext=true;renderProducts()"><select class="search" id="groupSel" onchange="animateNext=true;renderProducts()" aria-label="Filter by group"></select><select class="search" id="sort" onchange="animateNext=true;renderProducts()" aria-label="Sort"><option value="feat">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="az">Name: A–Z</option></select></div></div>
+ <div class="filters" id="filters"></div>
+ <div class="result-count" id="resultCount"></div>
+ <div class="products" id="products"></div>
+</main>
+<!-- ABOUT: description text at the bottom of the page. -->
+<section id="about" class="about"><h3>About  EverAfter</h3><p>Fan-made demo storefront for a school project. Product images are represented with emojis. Album and lightstick titles are based on real releases, but EverAfter is not an official seller, and prices and stock are made up. This demo does not process real payments.</p></section>
+<!-- FOOTER: signature line and shop name. -->
+<footer><span class="sig">Made with love for K-pop fans</span>EverAfter Demo Store</footer>
+<!-- CART POPUP: opens from the cart button. Items, voucher box and checkout form are filled in by script.js. -->
+<div class="overlay" id="cartOverlay" onclick="outsideClose(event,'cartOverlay')"><div class="modal">
+ <div class="modal-head"><h2>Your Cart 🛍️</h2><button class="close" onclick="closeCart()">×</button></div>
+ <div id="cartContents"></div>
+ <div id="checkoutArea"></div>
+</div></div>
+<!-- TOAST: the small message bubble ("added to cart", etc). Text is set by script.js. -->
+<div class="toast" id="toast"></div>
+<!-- YOUTUBE MINI VIDEO: the song is loaded here by script.js (change the song with YT_ID in script.js). -->
+<div class="yt-wrap hide" id="ytWrap"><div class="yt-box"><div id="ytPlayer"></div></div></div>
+<!-- MUSIC PLAYER BAR: play/pause, next, show video, volume. Fixed at the bottom-left. -->
+<div class="player idle" id="player" role="region" aria-label="Background music">
+ <button class="p-btn p-main" id="pPlay" aria-label="Play music">▶</button>
+ <div class="p-info"><div class="p-title" id="pTitle">Tap to play K-pop vibes</div><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+ <button class="p-btn" id="pNext" aria-label="Next track">⏭</button>
+ <button class="p-btn" id="pVid" aria-label="Show or hide video" title="Show / hide video">🎬</button>
+ <input type="range" id="pVol" min="0" max="100" value="55" aria-label="Volume">
+</div>
+<script>
+/* ---------- 1. PRODUCTS ----------
+   To ADD a product, copy one line and change it. Give it a NEW id number.
+     id       : unique number (next free number is the last id + 1)
+     name     : what shows on the card
+     group    : the K-pop group (this fills the group dropdown automatically)
+     category : must be exactly Albums, Photocards, Lightsticks or Accessories
+     price    : number only (pesos), no symbol
+     stock    : how many are available (0 = shows "Sold out")
+     emoji    : the fallback picture (shown when there is no img, or the image fails to load)
+     img      : (optional) a real photo, e.g. img:"images/born-pink.jpg"
+                Put the file in an "images" folder next to index.html.
+     desc     : short description
+     tag      : (optional) small badge like "New" or "Bestseller"
+   Prices and stock here are made up for the demo. */
+const products=[
+{id:1,img:"images/1.jpg",name:"BLACKPINK – BORN PINK (Studio Album, 2022)",group:"BLACKPINK",category:"Albums",price:1050,stock:6,emoji:"🖤",desc:"Second studio album featuring Pink Venom and Shut Down. Includes photobook and photocard.",tag:"Bestseller"},
+{id:2,img:"images/2.jpg",name:"BLACKPINK – THE ALBUM (Studio Album, 2020)",group:"BLACKPINK",category:"Albums",price:950,stock:3,emoji:"💗",desc:"First full album with How You Like That, Lovesick Girls and Ice Cream."},
+{id:3,img:"images/3.jpg",name:"BLACKPINK – KILL THIS LOVE (Mini Album, 2019)",group:"BLACKPINK",category:"Albums",price:780,stock:4,emoji:"🔪",desc:"Mini album with the title track Kill This Love."},
+{id:4,img:"images/4.jpg",name:"BLACKPINK – SQUARE UP (Mini Album, 2018)",group:"BLACKPINK",category:"Albums",price:740,stock:2,emoji:"⬛",desc:"Mini album with the title track DDU-DU DDU-DU."},
+{id:5,img:"images/5.jpg",name:"TWICE – Between 1&2 (Mini Album, 2022)",group:"TWICE",category:"Albums",price:820,stock:5,emoji:"🍭",desc:"Mini album led by the title track Talk that Talk."},
+{id:6,img:"images/6.jpg",name:"TWICE – Formula of Love: O+T=<3 (Studio Album, 2021)",group:"TWICE",category:"Albums",price:980,stock:2,emoji:"🧪",desc:"Full-length album with the title track SCIENTIST."},
+{id:7,img:"images/7.jpg",name:"TWICE – READY TO BE (Mini Album, 2023)",group:"TWICE",category:"Albums",price:840,stock:4,emoji:"🍬",desc:"Mini album with the title track SET ME FREE.",tag:"New"},
+{id:8,img:"images/8.jpg",name:"TWICE – With YOU-th (Mini Album, 2024)",group:"TWICE",category:"Albums",price:860,stock:5,emoji:"🌈",desc:"Mini album with the title track ONE SPARK.",tag:"New"},
+{id:9,img:"images/9.jpg",name:"aespa – Drama (Mini Album, 2023)",group:"aespa",category:"Albums",price:790,stock:5,emoji:"🪐",desc:"Mini album with the title track Drama."},
+{id:10,img:"images/10.jpg",name:"aespa – MY WORLD (Mini Album, 2023)",group:"aespa",category:"Albums",price:780,stock:0,emoji:"🌌",desc:"Mini album with the title track Spicy."},
+{id:11,img:"images/11.jpg",name:"aespa – Armageddon (Studio Album, 2024)",group:"aespa",category:"Albums",price:930,stock:6,emoji:"☄️",desc:"First full album with the title track Supernova.",tag:"New"},
+{id:12,img:"images/12.jpg",name:"aespa – Savage (Mini Album, 2021)",group:"aespa",category:"Albums",price:750,stock:3,emoji:"🦋",desc:"Mini album with the title track Savage."},
+{id:13,img:"images/13.jpg",name:"IVE – LOVE DIVE (Single Album, 2022)",group:"IVE",category:"Albums",price:620,stock:7,emoji:"💎",desc:"Single album with the hit title track LOVE DIVE."},
+{id:14,img:"images/14.jpg",name:"IVE – I've IVE (Studio Album, 2023)",group:"IVE",category:"Albums",price:920,stock:4,emoji:"💍",desc:"First full album with the title track I AM.",tag:"Fan favorite"},
+{id:15,img:"images/15.jpg",name:"IVE – I've MINE (EP, 2023)",group:"IVE",category:"Albums",price:800,stock:1,emoji:"💖",desc:"Second EP with the title track Off The Record."},
+{id:16,img:"images/16.jpg",name:"IVE – ELEVEN (Single Album, 2021)",group:"IVE",category:"Albums",price:600,stock:5,emoji:"1️⃣",desc:"Debut single album with the title track ELEVEN."},
+{id:17,img:"images/17.jpg",name:"LE SSERAFIM – ANTIFRAGILE (Mini Album, 2022)",group:"LE SSERAFIM",category:"Albums",price:780,stock:5,emoji:"🔥",desc:"Mini album with the title track ANTIFRAGILE."},
+{id:18,img:"images/18.jpg",name:"LE SSERAFIM – UNFORGIVEN (Studio Album, 2023)",group:"LE SSERAFIM",category:"Albums",price:900,stock:3,emoji:"🖤",desc:"First full album with the title track UNFORGIVEN."},
+{id:19,img:"images/19.jpg",name:"LE SSERAFIM – EASY (Mini Album, 2024)",group:"LE SSERAFIM",category:"Albums",price:810,stock:6,emoji:"🎧",desc:"Mini album with the title track EASY.",tag:"New"},
+{id:20,img:"images/20.jpg",name:"LE SSERAFIM – FEARLESS (Mini Album, 2022)",group:"LE SSERAFIM",category:"Albums",price:720,stock:4,emoji:"🛡️",desc:"Debut mini album with the title track FEARLESS."},
+{id:21,img:"images/21.jpg",name:"NewJeans – Get Up (EP, 2023)",group:"NewJeans",category:"Albums",price:760,stock:4,emoji:"🐰",desc:"EP featuring Super Shy and ETA.",tag:"Bestseller"},
+{id:22,img:"images/22.jpg",name:"NewJeans – New Jeans (Debut EP, 2022)",group:"NewJeans",category:"Albums",price:740,stock:2,emoji:"👖",desc:"Debut EP featuring Attention, Hype Boy and Cookie."},
+{id:23,img:"images/23.jpg",name:"NewJeans – OMG (Single Album, 2023)",group:"NewJeans",category:"Albums",price:640,stock:6,emoji:"📞",desc:"Single album featuring Ditto and OMG."},
+{id:24,img:"images/24.jpg",name:"Red Velvet – Chill Kill (Studio Album, 2023)",group:"Red Velvet",category:"Albums",price:890,stock:3,emoji:"🍓",desc:"Third studio album with the title track Chill Kill."},
+{id:25,img:"images/25.jpg",name:"Red Velvet – The ReVe Festival 2022: Feel My Rhythm",group:"Red Velvet",category:"Albums",price:820,stock:2,emoji:"🎀",desc:"Mini album with the title track Feel My Rhythm."},
+{id:26,img:"images/26.jpg",name:"Red Velvet – Perfect Velvet (Studio Album, 2017)",group:"Red Velvet",category:"Albums",price:860,stock:3,emoji:"🌹",desc:"Second studio album with the title track Peek-A-Boo."},
+{id:27,img:"images/27.jpg",name:"Girls' Generation – FOREVER 1 (Studio Album, 2022)",group:"Girls' Generation",category:"Albums",price:950,stock:4,emoji:"🌟",desc:"Seventh studio album celebrating the group's 15th anniversary, with the title track FOREVER 1."},
+{id:28,img:"images/28.jpg",name:"Girls' Generation – Holiday Night (Studio Album, 2017)",group:"Girls' Generation",category:"Albums",price:880,stock:2,emoji:"🎄",desc:"Sixth studio album with the title track All Night."},
+{id:29,img:"images/29.jpg",name:"ITZY – CHECKMATE (Mini Album, 2022)",group:"ITZY",category:"Albums",price:720,stock:5,emoji:"♟️",desc:"Mini album with the title track SNEAKERS."},
+{id:30,img:"images/30.jpg",name:"ITZY – GUESS WHO (Mini Album, 2021)",group:"ITZY",category:"Albums",price:700,stock:1,emoji:"🎵",desc:"Mini album with the title track MAFIA In the morning."},
+{id:31,img:"images/31.jpg",name:"ITZY – BORN TO BE (Mini Album, 2024)",group:"ITZY",category:"Albums",price:740,stock:6,emoji:"👑",desc:"Mini album with the title track Born to Be.",tag:"New"},
+{id:32,img:"images/32.jpg",name:"BABYMONSTER – BABYMONS7ER (Mini Album, 2024)",group:"BABYMONSTER",category:"Albums",price:860,stock:6,emoji:"😈",desc:"Debut mini album featuring SHEESH.",tag:"New"},
+{id:33,img:"images/33.jpg",name:"(G)I-DLE – I NEVER DIE (Studio Album, 2022)",group:"(G)I-DLE",category:"Albums",price:880,stock:3,emoji:"🌙",desc:"First full album with the title track TOMBOY."},
+{id:34,img:"images/34.jpg",name:"(G)I-DLE – I feel (Mini Album, 2023)",group:"(G)I-DLE",category:"Albums",price:800,stock:0,emoji:"🖤",desc:"Mini album with the title track Queencard."},
+{id:35,img:"images/35.jpg",name:"STAYC – STEREOTYPE (Mini Album, 2021)",group:"STAYC",category:"Albums",price:650,stock:5,emoji:"🧸",desc:"Mini album with the title track STEREOTYPE."},
+{id:36,img:"images/36.jpg",name:"ILLIT – SUPER REAL ME (Mini Album, 2024)",group:"ILLIT",category:"Albums",price:700,stock:7,emoji:"🧲",desc:"Debut mini album with the title track Magnetic.",tag:"New"},
+{id:37,img:"images/37.jpg",name:"BLACKPINK Official Lightstick (Hammer Bong)",group:"BLACKPINK",category:"Lightsticks",price:2650,stock:3,emoji:"🔨",desc:"The iconic hammer-shaped official lightstick. Batteries not included.",tag:"Fan favorite"},
+{id:38,img:"images/38.jpg",name:"TWICE Candy Bong Z Official Lightstick",group:"TWICE",category:"Lightsticks",price:2850,stock:2,emoji:"🍭",desc:"Candy-shaped official lightstick with Bluetooth connection for concert light shows.",tag:"Fan favorite"},
+{id:39,img:"images/39.jpg",name:"aespa Official Light Stick",group:"aespa",category:"Lightsticks",price:2400,stock:4,emoji:"🪐",desc:"Official aespa lightstick for concerts and fan events. Batteries not included."},
+{id:40,img:"images/40.jpg",name:"IVE Official Light Stick",group:"IVE",category:"Lightsticks",price:2350,stock:3,emoji:"💎",desc:"Official IVE lightstick for concerts and fan events. Batteries not included."},
+{id:41,img:"images/41.jpg",name:"LE SSERAFIM Official Light Stick",group:"LE SSERAFIM",category:"Lightsticks",price:2450,stock:2,emoji:"🔥",desc:"Official LE SSERAFIM lightstick for concerts and fan events. Batteries not included."},
+{id:42,img:"images/42.jpg",name:"Red Velvet Official Light Stick",group:"Red Velvet",category:"Lightsticks",price:2300,stock:1,emoji:"🍓",desc:"Official Red Velvet lightstick for concerts and fan events. Batteries not included."},
+{id:43,img:"images/43.jpg",name:"Girls' Generation Official Light Stick",group:"Girls' Generation",category:"Lightsticks",price:2200,stock:3,emoji:"🌸",desc:"Pastel-pink official lightstick in the group's signature color. Batteries not included."},
+{id:44,img:"images/44.jpg",name:"A5 Photocard Collect Book (Binder)",group:"K-pop",category:"Photocards",price:320,stock:9,emoji:"📒",desc:"A5 binder with protective sleeves to organize your photocard collection."},
+{id:45,img:"images/45.jpg",name:"Toploader Pack for Photocards (25 pcs)",group:"K-pop",category:"Photocards",price:150,stock:14,emoji:"🪪",desc:"Rigid toploaders that protect photocards from bends and scratches."},
+{id:46,img:"images/46.jpg",name:"Soft Card Sleeves (100 pcs)",group:"K-pop",category:"Photocards",price:90,stock:20,emoji:"✨",desc:"Clear soft sleeves for inner protection before using a toploader or binder."},
+{id:47,img:"images/47.jpg",name:"Photocard Holder Keychain",group:"K-pop",category:"Photocards",price:180,stock:8,emoji:"🔑",desc:"Clear keychain holder to display your bias on your bag."},
+{id:48,img:"images/48.jpg",name:"Photocard Deco Sticker Sheets (6 sheets)",group:"K-pop",category:"Photocards",price:95,stock:15,emoji:"🌸",desc:"Cute heart and star stickers for decorating toploaders and binders."},
+{id:49,img:"images/49.jpg",name:"Mini Polaroid Photo Frame Set (10 pcs)",group:"K-pop",category:"Photocards",price:200,stock:9,emoji:"🖼️",desc:"Paper frames for displaying photos and cards on your wall."},
+{id:50,img:"images/50.jpg",name:"Lightstick Display Stand (Acrylic)",group:"K-pop",category:"Accessories",price:500,stock:5,emoji:"🏆",desc:"Acrylic stand that keeps your lightstick upright and on display."},
+{id:51,img:"images/51.jpg",name:"Lightstick Carry Bag",group:"K-pop",category:"Accessories",price:420,stock:6,emoji:"👜",desc:"Padded bag to carry your lightstick safely to concerts."},
+{id:52,img:"images/62.jpg",name:"Lightstick Neck Strap",group:"K-pop",category:"Accessories",price:160,stock:12,emoji:"🎀",desc:"Adjustable strap so you can keep your lightstick close during concerts."},
+{id:53,img:"images/52.jpg",name:"Pink Heart Bead Bracelet",group:"K-pop",category:"Accessories",price:140,stock:12,emoji:"💝",desc:"Adjustable beaded bracelet in soft pink for fan meetups."},
+{id:54,img:"images/53.jpg",name:"Album Display Shelf",group:"K-pop",category:"Accessories",price:680,stock:3,emoji:"📚",desc:"Wall shelf for showing off your album collection."},
+{id:55,img:"images/54.jpg",name:"Album Protective Sleeves (20 pcs)",group:"K-pop",category:"Accessories",price:110,stock:18,emoji:"💿",desc:"Clear outer sleeves to keep your album covers scratch-free."},
+{id:56,img:"images/55.jpg",name:"Fan Cheer Slogan Banner",group:"K-pop",category:"Accessories",price:220,stock:7,emoji:"📣",desc:"Fan-made cheering banner. Bring it to concerts and fan meetings."},
+{id:57,img:"images/56.jpg",name:"MGY BLOOM Tote Bag",group:"K-pop",category:"Accessories",price:380,stock:8,emoji:"👝",desc:"Canvas tote with the MGY BLOOM logo, roomy enough for albums.",tag:"New"},
+{id:58,img:"images/57.jpg",name:"MGY BLOOM Sticker Pack",group:"K-pop",category:"Accessories",price:120,stock:16,emoji:"🌟",desc:"Waterproof sticker pack for laptops and bottles."},
+{id:59,img:"images/58.jpg",name:"KATSEYE – SIS (Soft Is Strong) (EP, 2024)",group:"KATSEYE",category:"Albums",price:780,stock:6,emoji:"🐱",desc:"EP from the global girl group formed through HYBE x Geffen's Dream Academy, featuring Touch.",tag:"New"},
+{id:60,img:"images/59.jpg",name:"KATSEYE – Beautiful Chaos (EP, 2025)",group:"KATSEYE",category:"Albums",price:820,stock:5,emoji:"🌪️",desc:"EP from KATSEYE featuring the song Gabriela.",tag:"New"},
+{id:61,img:"images/60.jpg",name:"UNIS – WE UNIS (Mini Album, 2024)",group:"UNIS",category:"Albums",price:720,stock:6,emoji:"🌐",desc:"Debut mini album from UNIS, featuring the title track Superwoman.",tag:"New"},
+{id:62,img:"images/61.jpg",name:"UNIS – CURIOUS (Mini Album, 2024)",group:"UNIS",category:"Albums",price:740,stock:5,emoji:"🔮",desc:"Mini album from UNIS with the title track Curious."}
+];
+let cart={};let currentFilter="All";let animateNext=true;
+/* Category buttons shown under the search box. Names must match the product 'category' values. */
+const categories=["All","Albums","Photocards","Lightsticks","Accessories"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* Picture helpers: use the photo (p.img) if the product has one, otherwise the emoji.
+   If the image file is missing or the name is wrong, the emoji is shown instead. */
+function imgFail(el){const s=document.createElement("span");s.textContent=el.dataset.emoji;el.replaceWith(s)}
+function pic(p){return p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}" data-emoji="${esc(p.emoji)}" loading="lazy" onerror="imgFail(this)">`:`<span>${p.emoji}</span>`}
+function thumb(p){return p.img?`<img class="thumb" src="${esc(p.img)}" alt="" data-emoji="${esc(p.emoji)}" onerror="imgFail(this)">`:p.emoji+" "}
+function fmt(n){return "₱"+n.toLocaleString("en-PH")}
+/* ---------- 2. VOUCHERS & SHIPPING ----------
+   FREE_SHIP : order amount (after discount) that gets free shipping
+   SHIP_FEE  : shipping price below that amount */
+const FREE_SHIP=1500,SHIP_FEE=99;
+/* Voucher list. To add one, copy a line and change it.
+     code : what the customer types (use CAPITAL letters)
+     type : "pct" = percent off | "amt" = fixed peso amount off | "ship" = free shipping
+     value: the percent or the peso amount (not needed for "ship")
+     min  : minimum order amount needed (0 = none)
+     big / label / desc : text shown on the voucher card */
+const VOUCHERS=[
+ {code:"MGY10",big:"10%",label:"OFF",desc:"10% off your whole order",type:"pct",value:10,min:0},
+ {code:"BLOOM50",big:"₱50",label:"OFF",desc:"₱50 off orders ₱500 and up",type:"amt",value:50,min:500},
+ {code:"FREESHIP",big:"Free",label:"Shipping",desc:"Free shipping on orders ₱800 and up",type:"ship",min:800},
+ {code:"KPOP15",big:"15%",label:"OFF",desc:"15% off orders ₱2,000 and up",type:"pct",value:15,min:2000}
+];
+let voucher=null;
+function renderVoucherCards(){
+ $("voucherList").innerHTML=VOUCHERS.map(v=>`<div class="v-card"><div class="v-off"><b>${v.big}</b><span>${v.label}</span></div><div class="v-body"><span class="v-code">${v.code}</span><p>${v.desc}</p><button class="v-copy" onclick="copyCode('${v.code}')">Copy code</button></div></div>`).join("");
+}
+function copyCode(code){
+ try{navigator.clipboard.writeText(code)}catch(e){}
+ toast("Code "+code+" copied! Paste it in your cart ♡");
+}
+function totals(){
+ const items=Object.entries(cart).filter(([,q])=>q>0);
+ const sub=items.reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0);
+ let disc=0;
+ if(voucher&&sub>=voucher.min){
+  if(voucher.type==="pct")disc=Math.round(sub*voucher.value/100);
+  else if(voucher.type==="amt")disc=Math.min(voucher.value,sub);
+ }
+ const after=sub-disc;
+ let ship=!items.length?0:(after>=FREE_SHIP?0:SHIP_FEE);
+ if(voucher&&voucher.type==="ship"&&sub>=voucher.min)ship=0;
+ return{items,sub,disc,after,ship,total:after+ship};
+}
+function applyVoucher(raw){
+ const code=String(raw||"").trim().toUpperCase();
+ if(!code){toast("Enter a voucher code first");return}
+ const v=VOUCHERS.find(x=>x.code===code);
+ if(!v){toast("Sorry, that voucher code isn't valid");return}
+ const t=totals();
+ if(t.sub<v.min){toast("Add "+fmt(v.min-t.sub)+" more to use "+v.code);return}
+ voucher=v;toast("Voucher "+v.code+" applied! ♡");renderCart();
+}
+function removeVoucher(){voucher=null;renderCart()}
+
+function cartQty(id){return cart[id]||0}
+function renderFilters(){$("filters").innerHTML=categories.map(c=>`<button class="filter-chip ${c===currentFilter?'active':''}" onclick="setFilter('${c}')">${c}</button>`).join("")}
+function setFilter(c){currentFilter=c;animateNext=true;renderFilters();renderProducts()}
+function badge(p){
+ if(p.stock===0)return '<span class="badge out">Sold out</span>';
+ if(p.stock<=2)return '<span class="badge low">Only '+p.stock+' left</span>';
+ if(p.tag)return '<span class="badge">'+esc(p.tag)+'</span>';
+ return "";
+}
+/* ---------- 3. SHOP DISPLAY ----------
+   renderProducts() redraws the cards whenever you search, filter or sort.
+   To change how a card looks, edit the HTML inside this function (and style.css). */
+function renderProducts(){
+ const q=$("search").value.toLowerCase().trim(),g=$("groupSel").value,s=$("sort").value;
+ let shown=products.filter(p=>(currentFilter==="All"||p.category===currentFilter)&&(g==="All"||p.group===g)&&(`${p.name} ${p.group} ${p.category}`.toLowerCase().includes(q)));
+ if(s==="low")shown.sort((a,b)=>a.price-b.price);
+ else if(s==="high")shown.sort((a,b)=>b.price-a.price);
+ else if(s==="az")shown.sort((a,b)=>a.name.localeCompare(b.name));
+ const anim=animateNext;animateNext=false;
+ $("resultCount").textContent=shown.length+" item"+(shown.length===1?"":"s");
+ $("products").innerHTML=shown.map((p,i)=>`<article class="product ${anim?'animate':''}" style="--i:${Math.min(i,14)}">${badge(p)}
+ <div class="product-img${p.img?" has-img":""}">${pic(p)}</div><div class="product-info"><span class="category">${esc(p.group)} · ${p.category}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc||"Collect a little piece of your favorite group ✨")}</p><div class="price">${fmt(p.price)}</div>
+ <div class="stock ${p.stock>0?'available':'unavailable'}">${p.stock>0?'● Available · '+p.stock+' in stock':'● Unavailable · Out of stock'}</div>
+ <div class="btn-row">${p.stock===0
+  ?'<button class="add-btn" disabled>Unavailable</button>'
+  :`<button class="add-btn" onclick="addToCart(${p.id})">Add to Cart ♡</button><button class="buy-btn" onclick="buyNow(${p.id})">Buy Now ⚡</button>`}</div></div></article>`).join("")||'<p class="empty">No items found. Try another search or filter ♡</p>';
+}
+function bumpCart(){const b=document.querySelector(".cart-btn");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")}
+/* ---------- 4. CART & CHECKOUT ----------
+   addToCart = Add to Cart button | buyNow = Buy Now button (opens checkout right away)
+   totals() works out subtotal, voucher discount, shipping and final total. */
+function addToCart(id){const p=products.find(x=>x.id===id);if(cartQty(id)>=p.stock){toast("Sorry, no more stock available!");return}cart[id]=(cart[id]||0)+1;updateCartCount();bumpCart();renderProducts();toast(p.name+" added to cart!")}
+function buyNow(id){
+ const p=products.find(x=>x.id===id);
+ if(p.stock===0)return;
+ if(cartQty(id)===0)cart[id]=1;
+ updateCartCount();bumpCart();renderProducts();openCart();
+ toast("Almost yours! Fill in your details to check out ♡");
+ setTimeout(()=>{const f=$("checkoutArea");if(f)f.scrollIntoView({behavior:"smooth",block:"start"})},250);
+}
+function updateCartCount(){$("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function openCart(){renderCart();$("cartOverlay").classList.add("open")}
+function closeCart(){$("cartOverlay").classList.remove("open")}
+function outsideClose(e,id){if(e.target.id===id)$(id).classList.remove("open")}
+function changeQty(id,delta){const p=products.find(x=>x.id===id);let next=cartQty(id)+delta;if(next<=0)delete cart[id];else if(next<=p.stock)cart[id]=next;else toast("Stock limit reached!");updateCartCount();if(voucher&&totals().sub<voucher.min){toast(voucher.code+" removed: order is below "+fmt(voucher.min));voucher=null}renderCart();renderProducts()}
+function renderCart(){
+ const t=totals(),cont=$("cartContents"),checkout=$("checkoutArea");
+ if(!t.items.length){voucher=null;cont.innerHTML='<p style="text-align:center;color:#9b8aa0;padding:24px">Your cart is empty. Add something cute! ♡</p>';checkout.innerHTML="";return}
+ const prevCode=$("voucherInput")?$("voucherInput").value:"";
+ const pct=Math.min(100,Math.round(t.after/FREE_SHIP*100));
+ const shipMsg=(t.ship===0)?"🎉 You've got free shipping!":"Add "+fmt(FREE_SHIP-t.after)+" more for free shipping";
+ const chips=VOUCHERS.map(v=>`<button type="button" class="v-chip" ${t.sub<v.min?'disabled title="Spend '+fmt(v.min)+' to use"':''} onclick="applyVoucher('${v.code}')">${v.code}</button>`).join("");
+ cont.innerHTML='<div class="cart-list">'+t.items.map(([id,q])=>{let p=products.find(x=>x.id==id);return `<div class="cart-item"><div><b>${thumb(p)}${esc(p.name)}</b><br><small>${fmt(p.price)} each</small></div><div class="qty"><button onclick="changeQty(${id},-1)">−</button><b>${q}</b><button onclick="changeQty(${id},1)">+</button></div></div>`}).join("")+'</div>'
+ +`<div class="ship-bar">${shipMsg}<div class="track"><div class="fill" style="width:${pct}%"></div></div></div>
+ <div class="cart-v"><div class="v-row"><input id="voucherInput" placeholder="Voucher code" value="${esc(voucher?voucher.code:prevCode)}" onkeydown="if(event.key==='Enter'){event.preventDefault();applyVoucher(this.value)}"><button type="button" onclick="applyVoucher($('voucherInput').value)">Apply</button></div>
+ <div class="v-chips">${chips}</div>
+ ${voucher&&t.sub>=voucher.min?`<div class="v-applied"><span>✓ ${voucher.code} applied · ${voucher.desc}</span><button type="button" onclick="removeVoucher()">Remove</button></div>`:""}</div>
+ <div style="margin-top:10px"><div class="sum-row"><span>Subtotal</span><span>${fmt(t.sub)}</span></div>
+ ${t.disc?`<div class="sum-row disc"><span>Voucher ${voucher.code}</span><span>−${fmt(t.disc)}</span></div>`:""}
+ <div class="sum-row"><span>Shipping</span><span>${t.ship?fmt(t.ship):"FREE"}</span></div></div>
+ <div class="total"><span>Total</span><span id="grandTotal">${fmt(t.total)}</span></div>`;
+ if(!checkout.querySelector("form")){
+  checkout.innerHTML=`<form onsubmit="placeOrder(event)"><h3>Checkout Details</h3><input id="customerName" placeholder="Full name" required><input id="customerPhone" type="tel" placeholder="Phone number" required><textarea id="customerAddress" placeholder="Complete delivery address" required></textarea><div><b>Payment Method</b></div><div class="pay-options"><label><input type="radio" name="payment" value="Cash on Delivery" checked onchange="paymentInfo()"> Cash on Delivery</label><label><input type="radio" name="payment" value="GCash" onchange="paymentInfo()"> GCash</label></div><div id="paymentNote" class="notice">Pay cash when your order arrives.</div><button class="checkout" id="placeBtn" type="submit"></button><div class="notice">Demo checkout only. No actual payment or delivery will be made.</div></form>`;
+ }
+ $("placeBtn").textContent="Place Order · "+fmt(t.total);
+}
+function paymentInfo(){let method=document.querySelector('input[name="payment"]:checked').value;$("paymentNote").textContent=method==="GCash"?"GCash selected. In a real shop, the seller would provide a payment QR code or account details. This demo does not accept real payments.":"Pay cash when your order arrives."}
+/* placeOrder runs when the customer presses 'Place Order'. This is a DEMO:
+   it only reduces stock and shows a message, nothing is really sent or paid. */
+function placeOrder(e){
+ e.preventDefault();const t=totals();if(!t.items.length)return;
+ for(const [id,q] of t.items){const p=products.find(x=>x.id==id);if(q>p.stock){toast("Stock changed. Please review your cart.");cart[id]=p.stock;updateCartCount();renderCart();renderProducts();return}}
+ const name=$("customerName").value;
+ const method=document.querySelector('input[name="payment"]:checked').value;
+ t.items.forEach(([id,q])=>{products.find(x=>x.id==id).stock-=q});
+ const orderNo=Math.floor(10000+Math.random()*90000);
+ const vline=t.disc?`\nVoucher ${voucher.code}: -${fmt(t.disc)}`:(voucher&&voucher.type==="ship"&&t.ship===0?`\nVoucher ${voucher.code}: free shipping`:"");
+ cart={};voucher=null;updateCartCount();renderProducts();renderCart();closeCart();
+ alert(`Order placed successfully! ♡\nOrder #${orderNo}\nCustomer: ${name}\nPayment: ${method}${vline}\nShipping: ${t.ship?fmt(t.ship):"FREE"}\nTotal: ${fmt(t.total)}\nThank you for shopping at MGY BLOOM!`);
+}
+function toast(msg){let t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),2200)}
+const groups=[...new Set(products.map(p=>p.group))].filter(g=>g!=="K-pop").sort();
+$("groupSel").innerHTML=["All"].concat(groups,["K-pop"]).map(g=>`<option value="${g}">${g==="All"?"All groups":g==="K-pop"?"Fan accessories (all groups)":g}</option>`).join("");
+renderFilters();renderProducts();renderVoucherCards();
+
+/* ---------- 5. LIGHT / DARK MODE ----------
+   The sun/moon button in the header switches the theme and remembers your choice.
+   - The colors for each mode are in style.css (top of the file: :root = dark, :root[data-theme="light"] = light).
+   - To make light the default for new visitors, edit the small script in the <head> of index.html. */
+function applyTheme(t,save){
+ const light=t==="light";
+ document.documentElement.dataset.theme=light?"light":"dark";
+ const b=$("themeBtn");
+ b.textContent=light?"🌙":"☀️";
+ b.setAttribute("aria-label",light?"Switch to dark mode":"Switch to light mode");
+ b.title=light?"Switch to dark mode":"Switch to light mode";
+ const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=light?"#fff8fc":"#0b0810";
+ const c=document.querySelector('meta[name="color-scheme"]');if(c)c.content=light?"light":"dark";
+ if(save){try{localStorage.setItem("mgy_theme",light?"light":"dark")}catch(e){}}
+}
+$("themeBtn").addEventListener("click",()=>{
+ const next=document.documentElement.dataset.theme==="light"?"dark":"light",root=document.documentElement;
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){root.classList.add("theme-anim");setTimeout(()=>root.classList.remove("theme-anim"),450)}
+ applyTheme(next,true);
+ toast(next==="light"?"Light mode ☀️":"Dark mode 🌙");
+});
+applyTheme(document.documentElement.dataset.theme,false);
+
+/* ---------- 6. BACKGROUND MUSIC ----------
+   Play order: MY_SONGS first, then the YouTube song, then the 3 built-in beats (backup).
+   Press the next button in the player to move to the next track.
+   - YOUR OWN FILES : put audio or VIDEO files in a "music" folder next to index.html and list them in
+     MY_SONGS below. Only the sound of a video (.mp4) plays, no picture is shown.
+     Only use music you have the rights to play.
+   - YOUTUBE SONG   : change YT_ID. The id is the part after "youtu.be/" or "v=" in the link.
+     YouTube may refuse to play when this file is opened straight from a folder; then it is skipped.
+   - Browsers only allow sound after the visitor clicks/taps once, so music starts on the first click. */
+const MY_SONGS=[
+  {name:"PLAYLISTS", src:"music/playlist.mp4"}   // <- add more like: ,{name:"Second Song", src:"music/second.mp3"}
+];
+const YT_ID="IdZEv52a1ig"; // <- change this to use a different YouTube song
+/* false = YouTube song plays sound only (video box hidden, 🎬 button peeks at it). true = video box pops up. */
+const SHOW_YT_VIDEO=false;
+/* Built-in beats made by the browser. bpm = speed. The x . patterns are drum/bass steps (x = hit, . = rest). */
+const SYNTH_TRACKS=[
+ {name:"Bloom Pop",bpm:112,prog:[[57,"m"],[53,"M"],[48,"M"],[55,"M"]],
+  kick:"x...x...x...x...",clap:"....x.......x...",hat:"..x...x...x...x.",bass:"x..x..x.x..x..x.",stab:"..x...x...x..x..",
+  lead:[0,-1,2,-1,1,-1,2,3,-1,2,-1,1,0,-1,1,-1]},
+ {name:"Midnight Dance",bpm:124,prog:[[53,"m"],[49,"M"],[56,"M"],[51,"M"]],
+  kick:"x...x...x...x...",clap:"....x.......x..x",hat:"x.x.x.x.x.x.x.xx",bass:"x.x.x.xxx.x.x.xx",stab:"x..x..x...x..x..",
+  lead:[2,-1,-1,3,2,-1,1,-1,0,-1,-1,1,2,-1,3,-1]},
+ {name:"Soft Pink",bpm:92,prog:[[48,"M7"],[57,"m7"],[53,"M7"],[55,"7"]],
+  kick:"x.....x...x.....",clap:"........x.......",hat:"..x...x...x...x.",bass:"x.....x...x..x..",stab:"x...........x...",
+  lead:[0,-1,-1,2,-1,-1,1,-1,-1,2,-1,3,-1,-1,-1,-1]}
+];
+const CHORDS={M:[0,4,7,12],m:[0,3,7,12],M7:[0,4,7,11],m7:[0,3,7,10],"7":[0,4,7,10]};
+const YT_TRACK={name:"Your song (YouTube)",yt:true};
+let ytReady=false,ytFailed=false,ytPlayer=null,ytWant=false;
+const ALL_TRACKS=MY_SONGS.concat([YT_TRACK],SYNTH_TRACKS);
+const FALLBACK=ALL_TRACKS.findIndex(t=>!t.yt&&!t.src); // first built-in beat, used if a song can't load
+let ctx=null,master=null,noiseBuf=null,audioEl=null,musicOn=false,musicStarted=false,musicIdx=0,synthIdx=0,synthOn=true,step=0,nextT=0,vol=0.55,userOff=false;
+try{userOff=localStorage.getItem("mgy_music")==="off"}catch(e){}
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+function env(g,t,a,peak,end){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,end)}
+function tone(type,f,t,dur,peak,lp){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;let n=o;if(lp){const fl=ctx.createBiquadFilter();fl.type="lowpass";fl.frequency.value=lp;o.connect(fl);n=fl}n.connect(g);g.connect(master);env(g,t,0.012,peak,t+dur);o.start(t);o.stop(t+dur+0.05)}
+function lead(f,t,dur){const o=ctx.createOscillator(),g=ctx.createGain(),l=ctx.createOscillator(),lg=ctx.createGain();o.type="triangle";o.frequency.value=f;l.frequency.value=5.5;lg.gain.value=f*0.008;l.connect(lg);lg.connect(o.frequency);o.connect(g);g.connect(master);env(g,t,0.02,0.16,t+dur);o.start(t);l.start(t);o.stop(t+dur+0.05);l.stop(t+dur+0.05)}
+function kick(t){const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(42,t+0.12);o.connect(g);g.connect(master);env(g,t,0.004,0.95,t+0.3);o.start(t);o.stop(t+0.35)}
+function noise(t,dur,type,freq,peak){const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noiseBuf;f.type=type;f.frequency.value=freq;s.connect(f);f.connect(g);g.connect(master);env(g,t,0.004,peak,t+dur);s.start(t);s.stop(t+dur+0.05)}
+function playStep(n,t){
+ const tr=SYNTH_TRACKS[synthIdx],s=n%16,bar=Math.floor(n/16)%4,root=tr.prog[bar][0],ch=CHORDS[tr.prog[bar][1]],spb=60/tr.bpm/4;
+ if(tr.kick[s]==="x")kick(t);
+ if(tr.clap[s]==="x")noise(t,0.18,"bandpass",1700,0.42);
+ if(tr.hat[s]==="x")noise(t,0.05,"highpass",7500,0.17);
+ if(tr.bass[s]==="x")tone("sawtooth",mtof(root-12+(s%8===6?12:0)),t,spb*1.8,0.34,420);
+ if(tr.stab[s]==="x")ch.slice(0,3).forEach(i=>tone("sawtooth",mtof(root+12+i),t,spb*2.4,0.05,2200));
+ const L=tr.lead[s];if(L>=0)lead(mtof(root+12+ch[Math.min(L,ch.length-1)]),t,spb*1.7);
+}
+function tick(){if(!synthOn||!ctx||ctx.state!=="running")return;const spb=60/SYNTH_TRACKS[synthIdx].bpm/4;while(nextT<ctx.currentTime+0.18){playStep(step,nextT);nextT+=spb;step=(step+1)%64}}
+function ensureAudio(){
+ if(ctx)return;
+ ctx=new (window.AudioContext||window.webkitAudioContext)();
+ master=ctx.createGain();master.gain.value=0;
+ const comp=ctx.createDynamicsCompressor();master.connect(comp);comp.connect(ctx.destination);
+ noiseBuf=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);
+ const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ setInterval(tick,30);
+}
+function loadYT(){
+ if(ytPlayer||ytFailed||window.YT&&YT.Player===undefined&&false)return;
+ const go=()=>{
+  try{
+   ytPlayer=new YT.Player("ytPlayer",{width:240,height:135,videoId:YT_ID,
+    playerVars:{playsinline:1,rel:0,controls:1,loop:1,playlist:YT_ID,origin:location.protocol.startsWith("http")?location.origin:undefined},
+    events:{onReady:()=>{ytReady=true;ytPlayer.setVolume(Math.round(vol*100));if(ytWant&&musicOn)ytPlayer.playVideo()},
+     onStateChange:e=>{if(e.data===YT.PlayerState.PLAYING){musicOn=true;musicStarted=true;musicUI()}},
+     onError:()=>ytFallback("YouTube blocked this video here")}});
+  }catch(e){ytFallback("YouTube player couldn't start")}
+ };
+ if(window.YT&&YT.Player)return go();
+ window.onYouTubeIframeAPIReady=go;
+ const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.onerror=()=>ytFallback("Couldn't reach YouTube");document.head.appendChild(s);
+ setTimeout(()=>{if(!ytReady&&!ytFailed)ytFallback("YouTube didn't load")},8000);
+}
+function ytFallback(msg){
+ if(ytFailed)return;ytFailed=true;ytWant=false;
+ document.getElementById("ytWrap").classList.add("hide");
+ toast(msg+" – playing built-in beats instead");
+ if(ALL_TRACKS[musicIdx].yt){musicIdx=FALLBACK;if(musicOn){ensureAudio();ctx.resume();loadTrack(FALLBACK);master.gain.setTargetAtTime(vol*0.55,ctx.currentTime,0.1)}}
+ musicUI();
+}
+function loadTrack(i){
+ musicIdx=i;const tr=ALL_TRACKS[i];
+ if(tr.yt){
+  synthOn=false;if(audioEl)audioEl.pause();
+  if(ctx)master.gain.setTargetAtTime(0,ctx.currentTime,0.05);
+  ytWant=true;loadYT();
+  if(ytReady){ytPlayer.setVolume(Math.round(vol*100));ytPlayer.playVideo()}
+  return;
+ }
+ if(ytPlayer&&ytReady){try{ytPlayer.pauseVideo()}catch(e){}}
+ ytWant=false;
+ if(tr.src){
+  synthOn=false;
+  if(!audioEl)audioEl=new Audio();
+  audioEl.src=tr.src;audioEl.loop=true;audioEl.volume=vol;
+  audioEl.onerror=()=>{toast("Couldn't load "+tr.name);nextTrack()};
+  audioEl.play().catch(()=>{});  // start the file right away (needed when you press the next-track button)
+ }else{
+  if(audioEl)audioEl.pause();
+  synthOn=true;synthIdx=SYNTH_TRACKS.indexOf(tr);step=0;nextT=ctx.currentTime+0.06;
+ }
+}
+function musicUI(){
+ if(ALL_TRACKS[musicIdx].yt&&ytFailed)musicIdx=FALLBACK;
+ const pl=document.getElementById("player"),tr=ALL_TRACKS[musicIdx];
+ pl.classList.toggle("playing",musicOn);pl.classList.toggle("idle",!musicStarted&&!userOff);
+ document.getElementById("pPlay").textContent=musicOn?"⏸":"▶";
+ document.getElementById("pPlay").setAttribute("aria-label",musicOn?"Pause music":"Play music");
+ document.getElementById("pTitle").textContent=musicOn?"♪ "+tr.name:(musicStarted||userOff?"Paused · "+tr.name:"Tap to play the music");
+}
+async function playMusic(){
+ if(ALL_TRACKS[musicIdx].yt&&!ytFailed){
+  musicOn=true;musicStarted=true;userOff=false;
+  try{localStorage.setItem("mgy_music","on")}catch(e){}
+  if(SHOW_YT_VIDEO)document.getElementById("ytWrap").classList.remove("hide");
+  loadTrack(musicIdx);musicUI();return true;
+ }
+ if(ALL_TRACKS[musicIdx].yt)musicIdx=FALLBACK;
+ try{ensureAudio();await ctx.resume()}catch(e){return false}
+ if(ctx.state!=="running")return false;
+ loadTrack(musicIdx);
+ master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(vol*0.55,ctx.currentTime,0.15);
+ if(!synthOn){try{await audioEl.play()}catch(e){toast("Tap play again to start the music");return false}}
+ musicOn=true;musicStarted=true;userOff=false;
+ try{localStorage.setItem("mgy_music","on")}catch(e){}
+ musicUI();return true;
+}
+function pauseMusic(manual){
+ musicOn=false;ytWant=false;
+ if(ytPlayer&&ytReady){try{ytPlayer.pauseVideo()}catch(e){}}
+ if(manual){userOff=true;try{localStorage.setItem("mgy_music","off")}catch(e){}}
+ if(ctx){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0,ctx.currentTime,0.08);setTimeout(()=>{if(!musicOn&&ctx)ctx.suspend()},350)}
+ if(audioEl)audioEl.pause();
+ musicUI();
+}
+function nextTrack(){
+ musicIdx=(musicIdx+1)%ALL_TRACKS.length;
+ if(ALL_TRACKS[musicIdx].yt&&ytFailed)musicIdx=(musicIdx+1)%ALL_TRACKS.length;
+ const isYT=!!ALL_TRACKS[musicIdx].yt;
+ if(!isYT)document.getElementById("ytWrap").classList.add("hide");else if(musicOn&&SHOW_YT_VIDEO)document.getElementById("ytWrap").classList.remove("hide");
+ if(musicOn){if(!isYT){ensureAudio();ctx.resume()}loadTrack(musicIdx);if(!isYT)master.gain.setTargetAtTime(vol*0.55,ctx.currentTime,0.1)}
+ musicUI();if(musicOn)toast("Now playing: "+ALL_TRACKS[musicIdx].name)}
+document.getElementById("pVid").addEventListener("click",()=>{if(ALL_TRACKS[musicIdx].yt&&!ytFailed){document.getElementById("ytWrap").classList.toggle("hide")}else toast("Video is only shown for the YouTube song")});
+document.getElementById("pPlay").addEventListener("click",()=>musicOn?pauseMusic(true):playMusic());
+document.getElementById("pNext").addEventListener("click",nextTrack);
+document.getElementById("pVol").addEventListener("input",e=>{vol=e.target.value/100;if(ctx&&musicOn)master.gain.setTargetAtTime(vol*0.55,ctx.currentTime,0.05);if(audioEl)audioEl.volume=vol;if(ytPlayer&&ytReady)ytPlayer.setVolume(Math.round(vol*100))});
+// Browsers block sound until the visitor interacts, so the music starts on the first tap, click or key press.
+function firstGesture(e){
+ if(musicStarted||userOff)return;
+ if(e.target&&e.target.closest&&e.target.closest("#player"))return;
+ playMusic().then(ok=>{if(ok)["pointerdown","keydown","touchend"].forEach(ev=>document.removeEventListener(ev,firstGesture))});
+}
+["pointerdown","keydown","touchend"].forEach(ev=>document.addEventListener(ev,firstGesture,{passive:true}));
+document.addEventListener("visibilitychange",()=>{
+ if(ytPlayer&&ytReady&&ALL_TRACKS[musicIdx].yt&&musicOn){try{document.hidden?ytPlayer.pauseVideo():ytPlayer.playVideo()}catch(e){}return}
+ if(!musicOn||!ctx)return;
+ if(document.hidden){ctx.suspend();if(audioEl)audioEl.pause()}else{ctx.resume();if(audioEl&&!synthOn)audioEl.play().catch(()=>{})}
+});
+musicUI();
+
+</script>
+<!-- UPGRADE: slideshow. Keep AFTER script.js. -->
+<script src="features.js"></script>
+<!-- UPGRADE: login / create account. Keep AFTER script.js. -->
+<script>
+/* ===========================================================
+   EverAfter  -  auth.js  (LOGIN + CREATE ACCOUNT)
+   ===========================================================
+   Keep this file AFTER script.js in index.html (it already is).
+
+   What it does
+   - "Login" button in the header opens a popup: Log in / Create account.
+   - Checkout needs a logged-in account. Name, phone and address are
+     filled in automatically from the account.
+   - Logged-in popup: edit profile, change password, see your orders, log out.
+
+   IMPORTANT (school-project note)
+   GitHub Pages only hosts STATIC files, so there is no server database.
+   Accounts here are saved in THIS browser only (localStorage), and
+   passwords are stored as a salted PBKDF2 hash, never as plain text.
+   That is perfect for a demo, but an account made on one device will not
+   exist on another. For real shared accounts, swap the functions in the
+   "STORAGE" section for Firebase Auth or Supabase (see README.md).
+   =========================================================== */
+(function(){
+"use strict";
+
+/* ---------- SETTINGS ---------- */
+var REQUIRE_LOGIN_TO_CHECKOUT=true;   // false = guests can order too
+var MIN_PASSWORD=8;
+var MAX_TRIES=5, LOCK_SECONDS=30;     // too many wrong passwords = short wait
+
+/* ---------- STORAGE (swap this part for Firebase/Supabase later) ---------- */
+var USERS_KEY="mgy_users", SESSION_KEY="mgy_session";
+function readJSON(store,key,def){try{var v=JSON.parse(store.getItem(key));return v==null?def:v}catch(e){return def}}
+function writeJSON(store,key,val){try{store.setItem(key,JSON.stringify(val));return true}catch(e){return false}}
+function getUsers(){return readJSON(localStorage,USERS_KEY,{})}
+function putUsers(u){return writeJSON(localStorage,USERS_KEY,u)}
+function sessionEmail(){
+  try{return sessionStorage.getItem(SESSION_KEY)||localStorage.getItem(SESSION_KEY)||null}catch(e){return null}
+}
+function setSession(email,keep){
+  try{sessionStorage.removeItem(SESSION_KEY);localStorage.removeItem(SESSION_KEY);
+      (keep?localStorage:sessionStorage).setItem(SESSION_KEY,email)}catch(e){}
+}
+function clearSession(){try{sessionStorage.removeItem(SESSION_KEY);localStorage.removeItem(SESSION_KEY)}catch(e){}}
+function currentUser(){var e=sessionEmail();if(!e)return null;var u=getUsers()[e];if(!u){clearSession();return null}return u}
+function saveUser(u){var all=getUsers();all[u.email]=u;return putUsers(all)}
+
+/* ---------- PASSWORD HASHING ---------- */
+var enc=new TextEncoder();
+function toB64(buf){var b=new Uint8Array(buf),s="";for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s)}
+function fromB64(s){var r=atob(s),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a}
+async function hashPassword(pw,saltB64){
+  var salt=saltB64?fromB64(saltB64):crypto.getRandomValues(new Uint8Array(16));
+  if(window.crypto&&crypto.subtle){
+    var key=await crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveBits"]);
+    var bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:salt,iterations:150000,hash:"SHA-256"},key,256);
+    return {salt:toB64(salt),hash:toB64(bits)};
+  }
+  /* very old / insecure-context fallback (demo only) */
+  var h=5381,str=toB64(salt)+pw;
+  for(var r=0;r<2000;r++)for(var i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))|0;
+  return {salt:toB64(salt),hash:"basic"+h};
+}
+
+/* ---------- HELPERS ---------- */
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function say(m){if(typeof toast==="function")toast(m)}
+function firstName(u){return (u.name||"").trim().split(/\s+/)[0]||"friend"}
+function money(n){return typeof fmt==="function"?fmt(n):"₱"+n}
+var EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+var PHONE_RE=/^\+?\d[\d\s-]{6,16}$/;
+function strength(pw){
+  var s=0;
+  if(pw.length>=MIN_PASSWORD)s++;
+  if(/[a-z]/.test(pw)&&/[A-Z]/.test(pw))s++;
+  if(/\d/.test(pw))s++;
+  if(/[^A-Za-z0-9]/.test(pw)||pw.length>=14)s++;
+  return pw?Math.max(1,s):0;
+}
+var STR_TXT=["","Too weak","Okay","Good","Strong"];
+function pwProblems(pw){
+  var p=[];
+  if(pw.length<MIN_PASSWORD)p.push("Password must be at least "+MIN_PASSWORD+" characters.");
+  if(!/[A-Za-z]/.test(pw)||!/\d/.test(pw))p.push("Use at least one letter and one number.");
+  return p;
+}
+function showErrors(id,list){
+  var el=$(id);if(!el)return;
+  el.innerHTML=list.length?(list.length===1?esc(list[0]):"<ul>"+list.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+"</ul>"):"";
+}
+function pwField(id,label,auto,extra){
+  return '<label>'+label+'<span class="pw"><input id="'+id+'" type="password" autocomplete="'+auto+'" '+(extra||"")+'><button type="button" class="eye" data-eye="'+id+'" aria-label="Show or hide password">👁</button></span></label>';
+}
+
+/* ---------- STATE ---------- */
+var view="login", tab="profile", note="", pendingCheckout=false, lockUntil={}, fails={};
+
+/* ---------- POPUP SHELL ---------- */
+function buildShell(){
+  if($("authOverlay"))return;
+  var d=document.createElement("div");
+  d.className="overlay";d.id="authOverlay";
+  d.innerHTML='<div class="modal auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="modal-head"><h2 id="authTitle"></h2><button class="close" type="button" id="authClose" aria-label="Close">×</button></div><div id="authBody"></div></div>';
+  document.body.appendChild(d);
+  d.addEventListener("mousedown",function(e){if(e.target===d)closeAuth()});
+  $("authClose").addEventListener("click",closeAuth);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&d.classList.contains("open"))closeAuth()});
+  $("authBody").addEventListener("click",onBodyClick);
+  $("authBody").addEventListener("input",onBodyInput);
+  $("authBody").addEventListener("submit",onBodySubmit);
+}
+function openAuth(v,message){
+  buildShell();
+  view=currentUser()?"account":(v||"login");
+  note=message||"";
+  render();
+  $("authOverlay").classList.add("open");
+}
+function closeAuth(){var o=$("authOverlay");if(o)o.classList.remove("open");pendingCheckout=false;note=""}
+
+/* ---------- VIEWS ---------- */
+function tabsHTML(on){
+  return '<div class="auth-tabs" role="tablist"><button type="button" role="tab" class="'+(on==="login"?"on":"")+'" data-go="login">Log in</button><button type="button" role="tab" class="'+(on==="signup"?"on":"")+'" data-go="signup">Create account</button></div>';
+}
+function loginHTML(){
+  return (note?'<div class="auth-msg">'+esc(note)+'</div>':"")+tabsHTML("login")+
+  '<form id="loginForm" novalidate>'+
+   '<label>Email<input id="lEmail" type="email" autocomplete="email" placeholder="you@example.com"></label>'+
+   pwField("lPass","Password","current-password")+
+   '<label class="chk"><input type="checkbox" id="lKeep" checked> Keep me logged in on this device</label>'+
+   '<div class="auth-err" id="lErr" role="alert"></div>'+
+   '<button class="auth-primary" type="submit" id="lBtn">Log in</button>'+
+  '</form>'+
+  '<p class="auth-alt">New to EverAfter? <a href="#" data-go="signup">Create an account</a></p>';
+}
+function signupHTML(){
+  return (note?'<div class="auth-msg">'+esc(note)+'</div>':"")+tabsHTML("signup")+
+  '<form id="signupForm" novalidate>'+
+   '<label>Full name<input id="sName" type="text" autocomplete="name" placeholder="Juan Dela Cruz"></label>'+
+   '<label>Email<input id="sEmail" type="email" autocomplete="email" placeholder="you@example.com"></label>'+
+   '<label>Phone <small style="font-weight:400">(optional, used for delivery)</small><input id="sPhone" type="tel" autocomplete="tel" placeholder="09xx xxx xxxx"></label>'+
+   pwField("sPass","Password","new-password")+
+   '<div class="strength" id="sStr" data-s="0"><i></i><i></i><i></i><i></i></div><div class="str-txt" id="sStrTxt"></div>'+
+   pwField("sPass2","Confirm password","new-password")+
+   '<label class="chk"><input type="checkbox" id="sTerms"> I understand this is a demo store and I agree to create a practice account.</label>'+
+   '<div class="auth-err" id="sErr" role="alert"></div>'+
+   '<button class="auth-primary" type="submit" id="sBtn">Create account</button>'+
+  '</form>'+
+  '<p class="auth-alt">Already have an account? <a href="#" data-go="login">Log in</a></p>';
+}
+function accountHTML(u){
+  var head='<div class="auth-hello"><div class="auth-avatar">'+esc(firstName(u).charAt(0).toUpperCase())+'</div><div><b>Hi, '+esc(firstName(u))+'! ♡</b><small>'+esc(u.email)+'</small></div></div>'+
+    '<div class="auth-tabs"><button type="button" class="'+(tab==="profile"?"on":"")+'" data-tab="profile">Profile</button><button type="button" class="'+(tab==="orders"?"on":"")+'" data-tab="orders">My orders</button></div>';
+  if(tab==="orders"){
+    var os=(u.orders||[]);
+    return head+(os.length?os.map(function(o){
+      return '<div class="order"><div class="o-top"><span>'+esc(new Date(o.date).toLocaleString("en-PH",{dateStyle:"medium",timeStyle:"short"}))+'</span><span>'+money(o.total)+'</span></div><small>'+esc(o.method||"")+'</small><ul>'+o.items.map(function(i){return"<li>"+esc(i.name)+" × "+i.qty+"</li>"}).join("")+'</ul></div>';
+    }).join(""):'<div class="auth-empty">No orders yet. Go find something cute! ✿</div>')+
+    '<div class="auth-sec"><button class="auth-ghost" type="button" data-act="logout" style="width:100%">Log out</button></div>';
+  }
+  return head+
+  '<form id="profileForm" novalidate>'+
+   '<label>Full name<input id="pName" type="text" autocomplete="name" value="'+esc(u.name)+'"></label>'+
+   '<label>Email<input type="email" value="'+esc(u.email)+'" readonly></label>'+
+   '<label>Phone<input id="pPhone" type="tel" autocomplete="tel" value="'+esc(u.phone||"")+'"></label>'+
+   '<label>Delivery address<textarea id="pAddr" autocomplete="street-address" placeholder="House no., street, barangay, city">'+esc(u.address||"")+'</textarea></label>'+
+   '<div class="auth-err" id="pErr" role="alert"></div>'+
+   '<button class="auth-primary" type="submit">Save profile</button>'+
+  '</form>'+
+  '<div class="auth-sec"><h4>Change password</h4><form id="pwForm" novalidate>'+
+   pwField("cPass","Current password","current-password")+pwField("nPass","New password","new-password")+
+   '<div class="auth-err" id="cErr" role="alert"></div>'+
+   '<button class="auth-ghost" type="submit">Update password</button></form></div>'+
+  '<div class="auth-sec auth-row"><button class="auth-ghost" type="button" data-act="logout">Log out</button><button class="auth-danger" type="button" data-act="delete">Delete account</button></div>';
+}
+function render(){
+  var u=currentUser();
+  if(u)view="account";else if(view==="account")view="login";
+  $("authTitle").textContent=view==="signup"?"Create account ✿":view==="login"?"Welcome back ♡":"My account";
+  $("authBody").innerHTML=view==="signup"?signupHTML():view==="login"?loginHTML():accountHTML(u);
+  var first=$("authBody").querySelector("input:not([readonly]),textarea");
+  if(first&&view!=="account")setTimeout(function(){first.focus()},60);
+  updateButton();
+}
+
+/* ---------- EVENTS ---------- */
+function onBodyClick(e){
+  var t=e.target.closest("[data-go],[data-tab],[data-eye],[data-act]");if(!t)return;
+  if(t.dataset.go){e.preventDefault();view=t.dataset.go;render();return}
+  if(t.dataset.tab){tab=t.dataset.tab;render();return}
+  if(t.dataset.eye){var i=$(t.dataset.eye);i.type=i.type==="password"?"text":"password";return}
+  if(t.dataset.act==="logout")logout();
+  if(t.dataset.act==="delete"){
+    if(t.dataset.sure!=="1"){t.dataset.sure="1";t.textContent="Click again to confirm";return}
+    deleteAccount();
+  }
+}
+function onBodyInput(e){
+  if(e.target.id==="sPass"){
+    var s=strength(e.target.value);
+    $("sStr").dataset.s=s;$("sStrTxt").textContent=STR_TXT[s];
+  }
+}
+function onBodySubmit(e){
+  e.preventDefault();
+  var id=e.target.id;
+  if(id==="loginForm")doLogin();
+  else if(id==="signupForm")doSignup();
+  else if(id==="profileForm")doProfile();
+  else if(id==="pwForm")doChangePw();
+}
+
+/* ---------- ACTIONS ---------- */
+function finishLogin(u,keep,welcome){
+  setSession(u.email,keep);
+  var wasPending=pendingCheckout;
+  closeAuth();updateButton();
+  say(welcome+" ♡");
+  if(wasPending&&typeof openCart==="function")openCart();
+  else if(typeof renderCart==="function"&&document.getElementById("cartOverlay").classList.contains("open"))renderCart();
+}
+async function doLogin(){
+  var email=$("lEmail").value.trim().toLowerCase(),pw=$("lPass").value,btn=$("lBtn");
+  var errs=[];
+  if(!EMAIL_RE.test(email))errs.push("Enter a valid email address.");
+  if(!pw)errs.push("Enter your password.");
+  if(errs.length){showErrors("lErr",errs);return}
+  var wait=Math.ceil(((lockUntil[email]||0)-Date.now())/1000);
+  if(wait>0){showErrors("lErr",["Too many tries. Please wait "+wait+" seconds."]);return}
+  btn.disabled=true;btn.textContent="Checking…";
+  try{
+    var u=getUsers()[email],ok=false;
+    if(u){var h=await hashPassword(pw,u.salt);ok=(h.hash===u.hash)}
+    else await hashPassword(pw); // same delay either way
+    if(!ok){
+      fails[email]=(fails[email]||0)+1;
+      if(fails[email]>=MAX_TRIES){lockUntil[email]=Date.now()+LOCK_SECONDS*1000;fails[email]=0;showErrors("lErr",["Too many wrong tries. Wait "+LOCK_SECONDS+" seconds, then try again."])}
+      else showErrors("lErr",["Incorrect email or password."]);
+      btn.disabled=false;btn.textContent="Log in";return;
+    }
+    fails[email]=0;
+    finishLogin(u,$("lKeep").checked,"Welcome back, "+firstName(u)+"!");
+  }catch(err){showErrors("lErr",["Something went wrong. Please try again."]);btn.disabled=false;btn.textContent="Log in"}
+}
+async function doSignup(){
+  var name=$("sName").value.trim().replace(/\s+/g," "),email=$("sEmail").value.trim().toLowerCase(),
+      phone=$("sPhone").value.trim(),pw=$("sPass").value,pw2=$("sPass2").value,btn=$("sBtn"),errs=[];
+  if(name.length<2)errs.push("Enter your full name.");
+  if(!EMAIL_RE.test(email))errs.push("Enter a valid email address.");
+  if(phone&&!PHONE_RE.test(phone))errs.push("Phone number looks wrong (digits, spaces, + or - only).");
+  errs=errs.concat(pwProblems(pw));
+  if(pw&&pw!==pw2)errs.push("Passwords do not match.");
+  if(!$("sTerms").checked)errs.push("Please tick the box to continue.");
+  if(errs.length){showErrors("sErr",errs);return}
+  if(getUsers()[email]){showErrors("sErr",["That email already has an account. Try logging in instead."]);return}
+  btn.disabled=true;btn.textContent="Creating…";
+  try{
+    var h=await hashPassword(pw);
+    var u={name:name,email:email,phone:phone,address:"",salt:h.salt,hash:h.hash,created:new Date().toISOString(),orders:[]};
+    if(!saveUser(u)){showErrors("sErr",["Your browser is blocking storage, so the account could not be saved."]);btn.disabled=false;btn.textContent="Create account";return}
+    finishLogin(u,true,"Account created! Welcome, "+firstName(u));
+  }catch(err){showErrors("sErr",["Something went wrong. Please try again."]);btn.disabled=false;btn.textContent="Create account"}
+}
+function doProfile(){
+  var u=currentUser();if(!u)return;
+  var name=$("pName").value.trim().replace(/\s+/g," "),phone=$("pPhone").value.trim(),addr=$("pAddr").value.trim(),errs=[];
+  if(name.length<2)errs.push("Enter your full name.");
+  if(phone&&!PHONE_RE.test(phone))errs.push("Phone number looks wrong.");
+  if(errs.length){showErrors("pErr",errs);return}
+  u.name=name;u.phone=phone;u.address=addr;saveUser(u);
+  say("Profile saved ♡");render();
+}
+async function doChangePw(){
+  var u=currentUser();if(!u)return;
+  var cur=$("cPass").value,nw=$("nPass").value,errs=pwProblems(nw);
+  if(!cur)errs.unshift("Enter your current password.");
+  if(errs.length){showErrors("cErr",errs);return}
+  var h=await hashPassword(cur,u.salt);
+  if(h.hash!==u.hash){showErrors("cErr",["Current password is incorrect."]);return}
+  var n=await hashPassword(nw);
+  u.salt=n.salt;u.hash=n.hash;saveUser(u);
+  say("Password updated ♡");render();
+}
+function logout(){clearSession();closeAuth();updateButton();say("You have been logged out. See you soon! ✿");refreshCheckout()}
+function deleteAccount(){
+  var u=currentUser();if(!u)return;
+  var all=getUsers();delete all[u.email];putUsers(all);
+  clearSession();closeAuth();updateButton();say("Your account was deleted.");refreshCheckout();
+}
+
+/* ---------- HEADER BUTTON ---------- */
+function updateButton(){
+  var b=$("acctBtn");if(!b)return;
+  var u=currentUser();
+  b.textContent=u?"👤 "+firstName(u):"👤 Login";
+  b.classList.toggle("in",!!u);
+  b.title=u?"My account":"Log in or create an account";
+}
+
+/* ---------- CHECKOUT CONNECTION (works with the existing script.js) ---------- */
+function refreshCheckout(){
+  if(typeof renderCart==="function"&&$("cartOverlay")&&$("cartOverlay").classList.contains("open"))renderCart();
+}
+function decorateCheckout(){
+  var form=document.querySelector("#checkoutArea form");if(!form)return;
+  var u=currentUser(),strip=form.querySelector(".auth-strip");
+  if(!strip){strip=document.createElement("div");strip.className="auth-strip";var h=form.querySelector("h3");h?h.after(strip):form.prepend(strip)}
+  if(u){
+    strip.innerHTML='<span>Ordering as <b>'+esc(u.name)+'</b></span>';
+    [["customerName",u.name],["customerPhone",u.phone],["customerAddress",u.address]].forEach(function(f){
+      var el=$(f[0]);if(el&&!el.dataset.pf&&!el.value&&f[1]){el.value=f[1]}
+      if(el)el.dataset.pf="1";
+    });
+  }else if(REQUIRE_LOGIN_TO_CHECKOUT){
+    strip.innerHTML='<span>🔒 Log in to place your order</span><button type="button" id="stripLogin">Log in / Sign up</button>';
+    var sb=$("stripLogin");if(sb)sb.onclick=function(){askLogin()};
+  }else strip.remove();
+}
+function askLogin(){
+  if(typeof closeCart==="function")closeCart();
+  pendingCheckout=true;
+  openAuth("login","Log in or create an account to place your order ♡");
+}
+function hookShop(){
+  if(typeof renderCart==="function"){
+    var origRender=renderCart;
+    window.renderCart=function(){var r=origRender.apply(this,arguments);decorateCheckout();return r};
+  }
+  if(typeof placeOrder==="function"){
+    var origPlace=placeOrder;
+    window.placeOrder=function(e){
+      var u=currentUser();
+      if(!u&&REQUIRE_LOGIN_TO_CHECKOUT){e.preventDefault();askLogin();return}
+      var snap=null;
+      try{
+        var t=totals();
+        snap={items:t.items.map(function(p){var pr=products.find(function(x){return x.id==p[0]});return{name:pr.name,qty:p[1]}}),total:t.total};
+        var m=document.querySelector('input[name="payment"]:checked');snap.method=m?m.value:"";
+      }catch(err){}
+      var res=origPlace.apply(this,arguments);
+      try{
+        /* the cart is emptied only when the order really went through */
+        if(u&&snap&&snap.items.length&&Object.keys(cart).length===0){
+          var fresh=currentUser();
+          if(fresh){
+            fresh.orders=[{date:new Date().toISOString(),items:snap.items,total:snap.total,method:snap.method}].concat(fresh.orders||[]).slice(0,25);
+            saveUser(fresh);
+          }
+        }
+      }catch(err){}
+      return res;
+    };
+  }
+}
+
+/* ---------- START ---------- */
+function init(){
+  buildShell();
+  var b=$("acctBtn");
+  if(b)b.addEventListener("click",function(){openAuth(currentUser()?"account":"login")});
+  hookShop();
+  updateButton();
+  window.addEventListener("storage",function(e){if(e.key===SESSION_KEY||e.key===USERS_KEY){updateButton();refreshCheckout()}});
+  window.EverAfterAuth={open:openAuth,user:currentUser,logout:logout};
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+
+</script>
+</body>
+</html>
